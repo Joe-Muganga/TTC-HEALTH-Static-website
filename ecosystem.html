@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TTC Ecosystem | TTC Health</title>
+<style>
+:root { --navy:#0a2a4a; --blue:#0a5cad; --tint:#eef5fb; --line:#d5e1ec; --text:#24313d; --white:#fff; --accent:#f2b134; }
+* { box-sizing:border-box; margin:0; padding:0; }
+body { font-family:"Segoe UI",system-ui,sans-serif; color:var(--text); line-height:1.6; background:var(--white); }
+a { color:var(--blue); text-decoration:none; }
+button, input, select, textarea { font:inherit; }
+button { cursor:pointer; }
+:focus-visible { outline:3px solid var(--accent); outline-offset:2px; }
+[hidden] { display:none !important; }
+h1,h2,h3 { color:var(--navy); line-height:1.25; font-family:Georgia,serif; }
+h1 { font-size:clamp(1.9rem,4.5vw,3rem); }
+h2 { font-size:1.6rem; margin-bottom:12px; }
+h3 { font-size:1.15rem; margin-bottom:6px; }
+.wrap { width:min(1140px,100% - 32px); margin:auto; }
+svg { width:16px; height:16px; fill:none; stroke:currentColor; stroke-width:2; flex:none; }
+.icon { display:inline-flex; align-items:center; }
+
+header { position:sticky; top:0; z-index:20; background:var(--white); border-bottom:1px solid var(--line); }
+.bar { display:flex; align-items:center; justify-content:space-between; min-height:68px; gap:16px; }
+.logo { font:700 1.35rem Georgia,serif; color:var(--navy); }
+.btn { display:inline-block; background:var(--blue); color:var(--white); border:2px solid var(--blue); border-radius:4px; padding:9px 18px; font-weight:600; transition:background .2s; }
+.btn:hover { background:var(--navy); }
+.btn.alt { background:transparent; color:var(--blue); }
+.btn.alt:hover { background:var(--tint); }
+.menu-nav { display:none; }
+.trigger { display:inline-flex; align-items:center; gap:6px; background:none; border:0; padding:12px 8px; font-weight:600; color:var(--navy); }
+.trigger svg, summary svg { transition:transform .25s; }
+.open > .trigger svg, details[open] summary svg { transform:rotate(180deg); }
+.mega { position:absolute; left:0; right:0; top:100%; background:var(--white); border-bottom:3px solid var(--blue); box-shadow:0 18px 30px rgba(10,42,74,.14); opacity:0; visibility:hidden; transform:translateY(-8px); transition:.22s; }
+.open .mega { opacity:1; visibility:visible; transform:none; }
+.mega .wrap { display:grid; grid-template-columns:1fr 1fr 1.2fr; gap:32px; padding:26px 0; }
+.mega a { display:block; padding:7px 0; }
+.promo { background:var(--tint); padding:14px; border-radius:6px; }
+.promo img { width:100%; height:130px; object-fit:cover; background:var(--line); }
+
+.shade { position:fixed; inset:0; background:rgba(10,42,74,.55); z-index:30; opacity:0; visibility:hidden; transition:.25s; }
+.drawer { position:fixed; top:0; bottom:0; right:0; width:min(330px,88%); background:var(--white); z-index:31; padding:18px; overflow:auto; transform:translateX(100%); visibility:hidden; transition:.3s; }
+.drawer.show { transform:none; visibility:visible; }
+.shade.show { opacity:1; visibility:visible; }
+.drawer a { display:block; padding:8px 12px; }
+summary { display:flex; justify-content:space-between; align-items:center; padding:13px 0; border-bottom:1px solid var(--line); font-weight:600; list-style:none; cursor:pointer; }
+summary::-webkit-details-marker { display:none; }
+
+.subnav { background:var(--navy); }
+.subnav .wrap { display:flex; overflow-x:auto; }
+.subnav a { color:var(--white); padding:13px 16px; white-space:nowrap; border-bottom:4px solid transparent; }
+.subnav a.active { border-color:var(--accent); font-weight:700; }
+.view { animation:fade .35s ease; }
+@keyframes fade { from { opacity:0; transform:translateY(8px); } }
+.hero { background:var(--tint); padding:44px 0; }
+.hero .wrap { display:grid; gap:28px; align-items:center; }
+.hero p { margin:12px 0 20px; max-width:60ch; }
+.hero img { width:100%; aspect-ratio:16/10; object-fit:cover; border-radius:6px; background:var(--line); }
+.section { padding:40px 0; }
+.grid { display:grid; gap:18px; }
+.card { border:1px solid var(--line); border-radius:6px; padding:20px; }
+.card img { width:100%; height:160px; object-fit:cover; background:var(--line); margin-bottom:12px; }
+.rows { list-style:none; border-top:1px solid var(--line); }
+.rows li { border-bottom:1px solid var(--line); padding:14px 0; }
+.rows a, .rows button { display:flex; width:100%; justify-content:space-between; align-items:center; gap:12px; background:none; border:0; color:var(--blue); font-weight:600; text-align:left; }
+.actions { display:flex; flex-wrap:wrap; gap:10px; margin-top:22px; }
+.spot { background:var(--navy); color:var(--white); border-radius:8px; padding:28px; display:grid; gap:24px; }
+.spot h2 { color:var(--white); }
+.spot ul { padding-left:20px; margin:12px 0 20px; }
+.spot img { width:100%; border-radius:6px; min-height:180px; object-fit:cover; background:var(--line); }
+
+label { display:block; font-weight:600; margin-top:12px; }
+input, select, textarea { width:100%; padding:10px; border:1px solid #9db1c4; border-radius:4px; margin-top:4px; }
+form .btn { margin-top:16px; }
+.note { margin-top:10px; font-weight:600; }
+dialog { margin:auto; width:min(460px,92%); border:0; border-radius:8px; padding:24px; max-height:90vh; }
+dialog[open] { animation:fade .25s; }
+dialog::backdrop { background:rgba(10,42,74,.65); }
+.close { float:right; background:none; border:0; font-size:1.6rem; }
+
+.giving { background:var(--blue); color:var(--white); padding:36px 0; }
+.giving h2 { color:var(--white); }
+.giving .btn { background:var(--white); color:var(--navy); border-color:var(--white); margin-top:14px; }
+footer { background:var(--navy); color:var(--white); padding:36px 0; }
+footer .grid a { display:block; color:#cfe2f5; padding:3px 0; }
+
+.btn.market { background:var(--accent); border-color:var(--accent); color:var(--navy); }
+.btn.market:hover { background:var(--white); }
+.spot .btn.alt { color:var(--white); border-color:var(--white); }
+.spot .btn.alt:hover { color:var(--navy); }
+.badge { display:inline-block; background:var(--tint); color:var(--navy); border-radius:20px; padding:2px 12px; font-size:.85rem; font-weight:600; margin-bottom:8px; }
+.soon { border-style:dashed; background:var(--tint); }
+.soon .badge { background:var(--white); }
+.soon button { opacity:.6; cursor:not-allowed; }
+.product { border-top:4px solid var(--blue); margin-bottom:18px; }
+.product ul { padding-left:20px; margin:12px 0; }
+#modalInfo { white-space:pre-line; }
+
+@media (min-width:700px) { .three { grid-template-columns:repeat(3,1fr); } .two { grid-template-columns:1fr 1fr; } .hero .wrap, .spot { grid-template-columns:1.1fr 1fr; } footer .grid { grid-template-columns:repeat(3,1fr); } }
+@media (min-width:1040px) { .menu-nav { display:flex; } .burger { display:none; } }
+@media (prefers-reduced-motion:reduce) { * { animation:none !important; transition:none !important; } }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="index.html">TTC Health</a>
+    <nav class="menu-nav" id="megaNav" aria-label="Main"></nav>
+    <a class="btn" href="appointments-book.html">Request Appointment</a>
+    <button class="btn alt burger" id="burger" aria-expanded="false">Menu</button>
+  </div>
+</header>
+<div class="shade" id="shade"></div>
+<aside class="drawer" id="drawer" aria-label="Mobile menu">
+  <button class="close" id="drawerClose" aria-label="Close menu">&times;</button>
+  <div id="drawerNav"></div>
+</aside>
+
+<nav class="subnav" aria-label="TTC Ecosystem">
+  <div class="wrap">
+    <a href="#overview" data-view="overview">Overview</a>
+    <a href="#clinic" data-view="clinic">Total Care Clinic</a>
+    <a href="#school" data-view="school">School of Health Business</a>
+    <a href="#developers" data-view="developers">Business Developers</a>
+    <a href="#digi-health" data-view="digi-health">Digi-Health</a>
+  </div>
+</nav>
+
+<main>
+  <!-- Overview: /about -->
+  <section class="view" id="view-overview">
+    <div class="hero"><div class="wrap">
+      <div>
+        <h1>The TTC Health Ecosystem</h1>
+        <p>Four connected entities that care for patients, train health business teams, advise facilities and build digital tools.</p>
+      </div>
+      <img src="/assets/images/ttc-team.webp" alt="TTC Health team">
+    </div></div>
+    <div class="wrap section grid two" id="entityCards"></div>
+  </section>
+
+  <!-- Clinic: /about/clinic -->
+  <section class="view" id="view-clinic" hidden>
+    <div class="hero"><div class="wrap">
+      <div>
+        <h1>The Total Care Clinic</h1>
+        <p>Our flagship clinic in Namugongo, Uganda, covering consultation, diagnostics, pharmacy, inpatient and emergency care.</p>
+        <div class="actions"><a class="btn" href="appointments-book.html">Book an appointment</a><a class="btn alt" href="services.html">View all services</a></div>
+      </div>
+      <img src="/assets/images/clinic-reception.webp" alt="Clinic reception">
+    </div></div>
+    <div class="wrap section"><h2>Our departments</h2><ul class="rows" id="departments"></ul></div>
+  </section>
+
+  <!-- School: /about/school-of-health -->
+  <section class="view" id="view-school" hidden>
+    <div class="hero"><div class="wrap">
+      <div><h1>TTC School of Health Business</h1><p>Practical business training for people who run and work in health facilities.</p></div>
+      <img src="/assets/images/school-workshop.webp" alt="Health business workshop">
+    </div></div>
+    <div class="wrap section grid two">
+      <div>
+        <h2>Core courses</h2><ul class="rows" id="courses"></ul>
+        <h2 style="margin-top:28px">Learning formats</h2>
+        <ul class="rows"><li>Workshops &amp; Live Courses</li><li>Online Courses</li><li>Podcasts</li></ul>
+        <h2 style="margin-top:28px">Student resources</h2>
+        <div class="actions">
+          <button class="btn alt" data-modal="Student Login">Student Login</button>
+          <button class="btn alt" data-modal="Accreditation">Accreditation</button>
+        </div>
+        <details><summary>FAQ: How do I enrol? <span class="icon chev"></span></summary><p>Send a course inquiry and our team will share dates, fees and next steps.</p></details>
+      </div>
+      <form class="card" data-demo>
+        <h3>Ask about a course</h3>
+        <label>Full name <input name="name" required></label>
+        <label>Email <input type="email" name="email" required></label>
+        <label>Course <select id="courseSelect" name="course"></select></label>
+        <label>Format <select name="format"><option>Workshop or live course</option><option>Online course</option><option>Podcast</option></select></label>
+        <button class="btn">Send inquiry</button>
+        <p class="note" role="status"></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- Business Developers: /about/business-developers -->
+  <section class="view" id="view-developers" hidden>
+    <div class="hero"><div class="wrap">
+      <div><h1>TTC Health Business Developers</h1><p>Advisory and hands-on implementation for health facilities.</p>
+        <button class="btn" data-modal="Request a consultation">Request a consultation</button></div>
+      <img src="/assets/images/business-advisory.webp" alt="Advisory session">
+    </div></div>
+    <div class="wrap section"><h2>Advisory and implementation services</h2><ul class="rows" id="advisory"></ul></div>
+  </section>
+
+  <!-- Digi-Health: /about/digi-health -->
+  <section class="view" id="view-digi-health" hidden>
+    <div class="hero"><div class="wrap">
+      <div><h1>Digi-Health</h1><p>Digital products that help healthcare facilities scale.</p>
+        <a class="btn market" href="#marketplace">Visit Digital Market Place</a></div>
+      <img src="/assets/images/digi-health.webp" alt="Staff using a clinic dashboard">
+    </div></div>
+    <div class="wrap section" id="manager-ttc">
+      <div class="spot">
+        <div>
+          <h2>Manager.TTC</h2>
+          <p>One place to see how your facility is running. It tracks:</p>
+          <ul><li>Patients and departments</li><li>Staff performance</li><li>Daily income and expenses</li><li>Inventory</li><li>Reports</li></ul>
+          <div class="actions">
+            <a class="btn market" href="#marketplace">Visit Digital Market Place</a>
+            <button class="btn alt" data-modal="Request a Demo">Request a Demo</button>
+          </div>
+        </div>
+        <img src="/assets/images/manager-ttc-dashboard.webp" alt="Manager.TTC dashboard">
+      </div>
+    </div>
+  </section>
+
+  <!-- Digital Market Place (preview) -->
+  <section class="view" id="view-marketplace" hidden>
+    <div class="hero"><div class="wrap">
+      <div>
+        <h1>Digital Market Place</h1>
+        <p>Browse, download and install Digi-Health products for your healthcare facility.</p>
+        <a class="btn alt" href="#digi-health">Back to Digi-Health</a>
+      </div>
+      <img src="/assets/images/digital-market-place.webp" alt="Digi-Health products on a laptop and phone">
+    </div></div>
+    <div class="wrap section">
+      <h2>Available now</h2>
+      <article class="card product">
+        <span class="badge">Clinic management</span>
+        <h3>Manager.TTC</h3>
+        <p>Track how your facility is running from one place.</p>
+        <details>
+          <summary>Key features <span class="icon chev"></span></summary>
+          <ul><li>Patient and department tracking</li><li>Staff performance</li><li>Daily income and expenses</li><li>Inventory</li><li>Reports</li></ul>
+        </details>
+        <div class="actions">
+          <button class="btn" data-modal="Install Manager.TTC">Download / Install</button>
+          <button class="btn alt" data-modal="Request a Demo">Request a Demo</button>
+        </div>
+      </article>
+      <h2>Coming soon</h2>
+      <div class="grid three" id="soonCards"></div>
+    </div>
+  </section>
+</main>
+
+<div class="giving"><div class="wrap">
+  <h2>Support community health campaigns</h2>
+  <p>Partner with us on medical camps, screenings and outreach.</p>
+  <a class="btn" href="giving.html">Partner with us</a>
+</div></div>
+
+<footer><div class="wrap grid">
+  <div><h3 style="color:#fff">TTC Health</h3><p>The Total Care Clinic, Namugongo, Uganda</p></div>
+  <div><a href="services.html">Patient Care &amp; Services</a><a href="health-library.html">Health Library</a><a href="appointments-book.html">Request Appointment</a></div>
+  <div><a href="ecosystem.html">TTC Ecosystem</a><a href="partnerships.html">Affiliate &amp; Invest</a><a href="giving.html">Giving &amp; Outreach</a></div>
+</div></footer>
+
+<dialog id="modal" aria-labelledby="modalTitle">
+  <button class="close" id="modalClose" aria-label="Close">&times;</button>
+  <h2 id="modalTitle"></h2>
+  <p id="modalInfo"></p>
+  <form id="modalForm" data-demo>
+    <label>Full name <input name="name" required></label>
+    <label>Phone or email <input name="contact" required></label>
+    <label>Facility name <input name="facility"></label>
+    <label>How can we help? <textarea name="message" rows="3"></textarea></label>
+    <button class="btn">Send request</button>
+    <p class="note" role="status"></p>
+  </form>
+</dialog>
+
+<script>
+const $ = (s) => document.querySelector(s);
+const $$ = (s) => document.querySelectorAll(s);
+const icon = (d) => `<span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="${d}"/></svg></span>`;
+const down = icon("M6 9l6 6 6-6");
+const arrow = icon("M9 6l6 6-6 6");
+const links = (list) => list.map(([text, url]) => `<a href="${url}">${text}</a>`).join("");
+
+/* Header menus: [title, column 1, column 2, image] */
+const menus = [
+  ["Patient Care",
+    [["All services", "services.html"], ["Consultation", "services.html"], ["Pharmacy", "services.html"]],
+    [["Laboratory", "services.html"], ["Ultrasound & Imaging", "services.html"], ["Emergency Ward", "services.html"]], "clinic-reception"],
+  ["Health Library",
+    [["Diseases & Conditions", "health-library.html"], ["Symptoms", "health-library.html"]],
+    [["Tests & Procedures", "health-library.html"], ["Healthy Lifestyle", "health-library.html"]], "health-library"],
+  ["TTC Ecosystem",
+    [["Overview", "#overview"], ["The Total Care Clinic", "#clinic"], ["School of Health Business", "#school"]],
+    [["Business Developers", "#developers"], ["Digi-Health", "#digi-health"], ["Digital Market Place", "#marketplace"]], "ttc-team"],
+  ["Affiliate & Invest",
+    [["Affiliate with TTC Health", "partnerships.html"]],
+    [["Invest in healthcare", "partnerships.html"]], "partnerships"],
+  ["Giving",
+    [["Partner with us", "giving.html"], ["Community campaigns", "giving.html"]],
+    [["FAQ", "giving.html"], ["Contact us", "giving.html"]], "community-camp"]
+];
+
+$("#megaNav").innerHTML = menus.map(([title, a, b, img]) => `
+  <div class="item">
+    <button class="trigger" aria-expanded="false">${title} ${down}</button>
+    <div class="mega"><div class="wrap">
+      <div>${links(a)}</div><div>${links(b)}</div>
+      <div class="promo"><img src="/assets/images/${img}.webp" alt=""><strong>${title} at TTC Health</strong></div>
+    </div></div>
+  </div>`).join("");
+
+$("#drawerNav").innerHTML = menus.map(([title, a, b]) =>
+  `<details><summary>${title} ${down}</summary>${links(a.concat(b))}</details>`).join("");
+$$(".chev").forEach((el) => el.innerHTML = down);
+
+/* Page content */
+const entities = [
+  ["clinic", "The Total Care Clinic", "Patient care in Namugongo.", "clinic-reception"],
+  ["school", "TTC School of Health Business", "Courses for health business teams.", "school-workshop"],
+  ["developers", "TTC Health Business Developers", "Advisory and implementation.", "business-advisory"],
+  ["digi-health", "Digi-Health", "Digital products, including Manager.TTC.", "digi-health"]
+];
+$("#entityCards").innerHTML = entities.map(([id, name, text, img]) => `
+  <article class="card"><img src="/assets/images/${img}.webp" alt=""><h3>${name}</h3><p>${text}</p>
+  <a href="#${id}">Explore ${name}</a></article>`).join("");
+
+const departments = ["Reception & Cashier Desk", "Clinical Officer Consultation", "Dispensing Nurse & Pharmacy", "Laboratory Services", "Ultrasound & Imaging Scan", "Injection & Treatment Room", "General Ward", "Emergency Ward"];
+$("#departments").innerHTML = departments.map((d) => `<li><a href="services.html">${d} ${arrow}</a></li>`).join("");
+
+const courses = ["Bookkeeping & Analysis", "Marketing & Branding", "Operations", "Human Resources", "Sales"];
+$("#courses").innerHTML = courses.map((c) => `<li><button data-course="${c}">${c} ${arrow}</button></li>`).join("");
+$("#courseSelect").innerHTML = courses.map((c) => `<option>${c}</option>`).join("");
+
+const advisory = ["HR Management", "Financial Management", "Marketing & Branding", "Sales Development", "Patient Experience", "Operations Management", "Business Intelligence"];
+$("#advisory").innerHTML = advisory.map((s) => `<li><button data-modal="Request a consultation" data-topic="${s}">${s} ${arrow}</button></li>`).join("");
+
+/* Market Place: add a line here for each upcoming product */
+const comingSoon = ["New Digi-Health tool", "New Digi-Health tool", "New Digi-Health tool"];
+$("#soonCards").innerHTML = comingSoon.map((name) => `
+  <article class="card soon"><span class="badge">Coming soon</span><h3>${name}</h3>
+  <p>Details will be published here.</p><button class="btn alt" disabled>Not yet available</button></article>`).join("");
+
+/* View switching (no history.pushState) */
+const views = ["overview", "clinic", "school", "developers", "digi-health", "marketplace"];
+function show(id) {
+  if (!views.includes(id)) id = "overview";
+  views.forEach((v) => $("#view-" + v).hidden = v !== id);
+  $$(".subnav a").forEach((a) => {
+    const on = a.dataset.view === (id === "marketplace" ? "digi-health" : id);
+    a.classList.toggle("active", on);
+    a.toggleAttribute("aria-current", on);
+  });
+}
+
+/* Menus and drawer */
+function setMenu(item, open) {
+  item.classList.toggle("open", open);
+  item.firstElementChild.setAttribute("aria-expanded", open);
+}
+const closeMenus = () => $$(".item").forEach((i) => setMenu(i, false));
+$$(".item").forEach((item) => {
+  item.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") { closeMenus(); setMenu(item, true); } });
+  item.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse") setMenu(item, false); });
+  item.firstElementChild.addEventListener("click", () => {
+    const open = !item.classList.contains("open");
+    closeMenus();
+    setMenu(item, open);
+  });
+});
+function setDrawer(open) {
+  $("#drawer").classList.toggle("show", open);
+  $("#shade").classList.toggle("show", open);
+  $("#burger").setAttribute("aria-expanded", open);
+}
+$("#burger").onclick = () => setDrawer(true);
+$("#drawerClose").onclick = $("#shade").onclick = () => setDrawer(false);
+
+/* All clicks: view links, modals, course rows */
+document.addEventListener("click", (e) => {
+  if (!e.target.closest(".item")) closeMenus();
+
+  const link = e.target.closest('a[href^="#"]');
+  if (link) {
+    e.preventDefault();
+    show(link.hash.slice(1));
+    closeMenus();
+    setDrawer(false);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  const opener = e.target.closest("[data-modal]");
+  if (opener) {
+    const title = opener.dataset.modal;
+    const info = {
+      "Student Login": "The student portal is not open yet.",
+      "Accreditation": "Accreditation details will be published here.",
+      "Install Manager.TTC": "The download is not available yet. Placeholder setup steps:\n1. Download the installer.\n2. Open it and follow the prompts.\n3. Sign in with your facility account.\n4. Add your departments, staff and inventory."
+    };
+    $("#modalTitle").textContent = title;
+    $("#modalInfo").textContent = info[title] || "";
+    $("#modalForm").hidden = title in info;
+    $("#modalForm").reset();
+    $("#modalForm .note").textContent = "";
+    $("#modalForm textarea").value = opener.dataset.topic ? "I need help with " + opener.dataset.topic + "." : "";
+    $("#modal").showModal();
+  }
+
+  const course = e.target.closest("[data-course]");
+  if (course) {
+    $("#courseSelect").value = course.dataset.course;
+    $("#courseSelect").closest("form").scrollIntoView({ behavior: "smooth", block: "center" });
+  }
+});
+
+$("#modalClose").onclick = () => $("#modal").close();
+$$("[data-demo]").forEach((form) => form.addEventListener("submit", (e) => {
+  e.preventDefault();
+  form.querySelector(".note").textContent = "Demo only: your details were not sent. Connect a backend to receive inquiries.";
+}));
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") { closeMenus(); setDrawer(false); }
+});
+
+/* Lets other pages link straight to a view, e.g. ecosystem.html#digi-health */
+show(location.hash.slice(1));
+</script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

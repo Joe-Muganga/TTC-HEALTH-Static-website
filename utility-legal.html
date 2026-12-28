@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact and Legal | TTC Health</title>
+<style>
+  :root {
+    --navy: #002b5c;
+    --blue: #0057b8;
+    --sky: #eef5fc;
+    --ink: #1c2733;
+    --line: #d8e0e9;
+    --red: #b3261e;
+    --white: #fff;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: "Helvetica Neue", Arial, sans-serif; color: var(--ink); line-height: 1.65; }
+  h1, h2, h3 { font-family: Georgia, serif; color: var(--navy); line-height: 1.25; }
+  a { color: var(--blue); }
+  [hidden] { display: none !important; }
+  :focus-visible { outline: 3px solid #f2a900; outline-offset: 2px; }
+  .wrap { max-width: 1120px; margin: auto; padding: 0 20px; }
+  svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; }
+  .icon { display: inline-flex; align-items: center; transition: transform .25s; }
+
+  header { position: sticky; top: 0; background: var(--white); border-bottom: 1px solid var(--line); z-index: 20; }
+  .bar { display: flex; align-items: center; justify-content: space-between; min-height: 68px; }
+  .logo { font: bold 1.4rem Georgia, serif; color: var(--navy); text-decoration: none; }
+  #desktopNav { display: none; }
+  .nav-btn, .menu-btn { background: none; border: 0; font: inherit; cursor: pointer; color: var(--navy); }
+  .nav-btn { display: inline-flex; align-items: center; gap: 4px; padding: 22px 8px; }
+  .nav-btn[aria-expanded="true"] .icon, .acc[aria-expanded="true"] .icon { transform: rotate(180deg); }
+  .mega { position: absolute; left: 0; right: 0; top: 100%; background: var(--white); border-bottom: 3px solid var(--blue);
+          opacity: 0; visibility: hidden; transform: translateY(-8px); transition: .25s; }
+  .mega.open { opacity: 1; visibility: visible; transform: none; }
+  .mega .wrap { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 32px; padding-top: 24px; padding-bottom: 24px; }
+  .mega a { display: block; padding: 6px 0; text-decoration: none; }
+  .promo { background: var(--sky); padding: 16px; }
+  .promo img { width: 100%; height: 100px; object-fit: cover; background: var(--line); }
+
+  .shade { position: fixed; inset: 0; background: #0007; z-index: 30; }
+  .drawer { position: fixed; top: 0; bottom: 0; right: 0; width: min(320px, 88%); background: var(--white); z-index: 31;
+            padding: 20px; overflow-y: auto; transform: translateX(100%); visibility: hidden; transition: .3s; }
+  .drawer.open { transform: none; visibility: visible; }
+  .acc { width: 100%; display: flex; justify-content: space-between; align-items: center; padding: 14px 0;
+         background: none; border: 0; border-bottom: 1px solid var(--line); font: inherit; cursor: pointer; }
+  .drawer .panel a { display: block; padding: 8px 12px; }
+
+  .tabs { background: var(--sky); border-bottom: 1px solid var(--line); }
+  .tabs .wrap { display: flex; gap: 4px; overflow-x: auto; }
+  .tab { background: none; border: 0; border-bottom: 3px solid transparent; padding: 14px 12px; font: inherit; white-space: nowrap; cursor: pointer; }
+  .tab.active { border-color: var(--blue); color: var(--navy); font-weight: bold; }
+  .view { padding-top: 40px; padding-bottom: 56px; animation: fade .35s; }
+  @keyframes fade { from { opacity: 0; } }
+  h1 { font-size: 2rem; margin-bottom: 20px; }
+
+  .emergency { background: var(--red); color: var(--white); padding: 24px; margin-bottom: 32px; }
+  .emergency h2 { color: var(--white); }
+  .emergency a { display: inline-block; margin-top: 12px; margin-right: 8px; padding: 10px 18px; background: var(--white); color: var(--red); font-weight: bold; }
+  .grid { display: grid; gap: 20px; }
+  .card { border: 1px solid var(--line); border-top: 4px solid var(--blue); padding: 20px; }
+  .map { display: grid; place-items: center; height: 160px; margin-top: 12px; background: var(--sky) url("/assets/images/ttc-location-map.webp") center/cover; }
+  form { margin-top: 40px; max-width: 640px; }
+  label { display: block; margin-top: 14px; font-weight: bold; }
+  input, select, textarea { width: 100%; padding: 11px; border: 1px solid #8795a6; font: inherit; }
+  .btn { display: inline-block; margin-top: 16px; padding: 12px 22px; background: var(--blue); color: var(--white); border: 0; font: inherit; cursor: pointer; text-decoration: none; }
+  .success { margin-top: 16px; padding: 14px; background: #e6f4ea; border-left: 4px solid #1e7e34; }
+
+  .legal { max-width: 760px; }
+  .legal h2 { font-size: 1.25rem; margin: 28px 0 8px; }
+  .legal ul { padding-left: 22px; }
+  .todo { background: #fff3c4; padding: 0 4px; }
+
+  .giving { background: var(--navy); color: var(--white); padding: 40px 0; }
+  .giving h2 { color: var(--white); }
+  footer { background: var(--sky); padding: 32px 0; }
+  footer .grid a { display: block; }
+
+  @media (min-width: 700px) { .grid { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 960px) {
+    #desktopNav { display: flex; }
+    .menu-btn { display: none; }
+    footer .grid { grid-template-columns: repeat(4, 1fr); }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="index.html">TTC Health</a>
+    <nav id="desktopNav" aria-label="Main"></nav>
+    <button class="menu-btn" id="openDrawer" aria-expanded="false">Menu</button>
+  </div>
+  <div id="megas"></div>
+</header>
+
+<div class="shade" id="shade" hidden></div>
+<aside class="drawer" id="drawer" aria-label="Mobile menu">
+  <button class="menu-btn" id="closeDrawer">Close</button>
+  <div id="drawerNav"></div>
+</aside>
+
+<div class="tabs">
+  <div class="wrap">
+    <button class="tab" data-view="contact">Contact and emergency</button>
+    <button class="tab" data-view="privacy">Privacy policy</button>
+    <button class="tab" data-view="terms">Terms and disclaimer</button>
+  </div>
+</div>
+
+<main>
+  <section class="wrap view" id="contact">
+    <h1>Contact us</h1>
+    <div class="emergency">
+      <h2>Emergency Ward</h2>
+      <p>For an urgent or life-threatening problem in Namugongo, call us or come in immediately. Do not use the form below. If you cannot reach us, call 999 or 112 or go to the nearest hospital.</p>
+      <a href="tel:+256000000000">Call +256 ...</a>
+      <a href="#location">Get directions</a>
+    </div>
+
+    <div class="grid">
+      <div class="card" id="location">
+        <h3>Location and directions</h3>
+        <p>The Total Care Clinic, Namugongo, Uganda<br><span class="todo">[Street, landmark and parking details]</span></p>
+        <div class="map">Map placeholder</div>
+      </div>
+      <div class="card">
+        <h3>Opening hours</h3>
+        <p>Outpatient: <span class="todo">[days and times]</span><br>
+           Laboratory and imaging: <span class="todo">[days and times]</span><br>
+           Emergency Ward: <span class="todo">[confirm if 24 hours]</span></p>
+      </div>
+      <div class="card">
+        <h3>General inquiries</h3>
+        <p>Phone: <a href="tel:+256000000000">+256 ...</a><br>
+           Email: <a href="mailto:info@example.com">info@example.com</a></p>
+      </div>
+      <div class="card">
+        <h3>Department contacts</h3>
+        <p><a href="appointments-book.html">Appointments</a>: +256 ...<br>
+           <a href="services.html">Lab and imaging</a>: +256 ...<br>
+           <a href="giving.html">Partnerships and NGOs</a>: partners@example.com<br>
+           <a href="ecosystem.html">School of Health Business</a>: school@example.com</p>
+      </div>
+    </div>
+
+    <form id="contactForm">
+      <h2>Send a general inquiry</h2>
+      <p>Please leave out test results and other medical details.</p>
+      <label for="name">Full name</label>
+      <input id="name" required autocomplete="name">
+      <label for="reply">Phone or email</label>
+      <input id="reply" required>
+      <label for="dept">Department</label>
+      <select id="dept">
+        <option>General</option>
+        <option>Appointments</option>
+        <option>Lab and imaging</option>
+        <option>Partnerships and NGOs</option>
+        <option>School of Health Business</option>
+      </select>
+      <label for="message">Message</label>
+      <textarea id="message" rows="4" required></textarea>
+      <button class="btn">Send message</button>
+      <p class="success" id="success" role="status" hidden></p>
+    </form>
+  </section>
+
+  <article class="wrap view legal" id="privacy" hidden>
+    <h1>Patient privacy policy</h1>
+    <p class="todo">Draft template. A Ugandan lawyer must review it before publishing. Last updated: [date].</p>
+    <p>The Total Care Clinic (TTC) handles personal data under Uganda's Data Protection and Privacy Act (Cap. 97, first enacted in 2019) and the 2021 Regulations.</p>
+
+    <h2>Data we collect</h2>
+    <ul>
+      <li>Identity and contact details.</li>
+      <li>Appointment requests and messages you send us.</li>
+      <li>Health information, which needs extra protection.</li>
+      <li>Billing records and basic website technical data.</li>
+    </ul>
+
+    <h2>How we use it</h2>
+    <p>To provide care, manage appointments and billing, answer inquiries, improve services and meet legal duties. We ask for consent where the law requires it, and you can opt out of marketing at any time.</p>
+
+    <h2>Children</h2>
+    <p>We collect a child's data with the consent of a parent or guardian, or as the law otherwise allows.</p>
+
+    <h2>Confidentiality and sharing</h2>
+    <p>Patient inquiries are seen only by staff who need them. We do not sell personal data. We share it only for your care, with service providers under contract, with your consent, or where the law requires.</p>
+
+    <h2>Storage, transfer and security</h2>
+    <p>We use access controls and other safeguards. Some data may be stored outside Uganda, only where the law's conditions are met: <span class="todo">[providers and countries]</span>. We keep records for <span class="todo">[retention period]</span>. We notify the Personal Data Protection Office of data breaches as the law requires.</p>
+
+    <h2>Your rights</h2>
+    <ul>
+      <li>Be told what we collect and why, and access your data.</li>
+      <li>Ask us to correct or delete data, where the law allows.</li>
+      <li>Object to processing and stop direct marketing.</li>
+      <li>Complain to the Personal Data Protection Office.</li>
+    </ul>
+
+    <h2>Data Protection Officer</h2>
+    <p><span class="todo">[Name]</span>, <span class="todo">[email]</span>, <span class="todo">[phone]</span>, The Total Care Clinic, Namugongo.</p>
+  </article>
+
+  <article class="wrap view legal" id="terms" hidden>
+    <h1>Terms of use and medical disclaimer</h1>
+    <p class="todo">Draft template for legal review. Effective date: [date].</p>
+
+    <h2>General information, not medical advice</h2>
+    <p>Content in our <a href="health-library.html">Health Library and Symptom Checker</a> is for education only. It does not diagnose you, replace a clinician or create a clinician and patient relationship. Do not delay care or change treatment because of something you read here.</p>
+
+    <h2>Emergencies</h2>
+    <p>This website is not for emergencies. Call our hotline, 999 or 112, or go to the nearest hospital.</p>
+
+    <h2>Using this website</h2>
+    <p>Give accurate information and do not misuse, disrupt or try to gain unauthorised access to the site.</p>
+
+    <h2>Intellectual property</h2>
+    <p>Text, design, logos and media belong to TTC Health or its licensors. You may view and print pages for personal use. Other copying needs written permission.</p>
+
+    <h2>External links</h2>
+    <p>We do not control other websites and are not responsible for their content or privacy practices.</p>
+
+    <h2>Liability, changes and law</h2>
+    <p>To the extent the law allows, we are not liable for loss from relying on general website content. We may update these terms. The laws of Uganda apply.</p>
+  </article>
+</main>
+
+<div class="giving">
+  <div class="wrap">
+    <h2>Support community health campaigns</h2>
+    <p>Partner with us on medical camps, screenings and outreach.</p>
+    <a class="btn" href="giving.html">Partner with us</a>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="grid" id="footerNav"></div>
+    <p>© <span id="year"></span> TTC Health, Namugongo, Uganda</p>
+  </div>
+</footer>
+
+<script>
+  // [menu title, column one, column two, promo text]
+  const menus = [
+    ["Patient care",
+      [["All services", "services.html"], ["Consultation", "services.html"], ["Pharmacy", "services.html"], ["Emergency Ward", "services.html"]],
+      [["Laboratory", "services.html"], ["Ultrasound and imaging", "services.html"], ["Request appointment", "appointments-book.html"], ["Contact", "#contact"]],
+      "Care close to home"],
+    ["Health library",
+      [["Diseases and conditions", "health-library.html"], ["Symptoms", "health-library.html"]],
+      [["Tests and procedures", "health-library.html"], ["Healthy lifestyle", "health-library.html"]],
+      "Understand your health"],
+    ["TTC ecosystem",
+      [["The Total Care Clinic", "ecosystem.html"], ["School of Health Business", "ecosystem.html"]],
+      [["Business Developers", "ecosystem.html"], ["Digi-Health", "ecosystem.html"]],
+      "One family, four entities"],
+    ["Partner and give",
+      [["Affiliate with TTC", "partnerships.html"], ["Invest in healthcare", "partnerships.html"]],
+      [["Give to TTC", "giving.html"], ["Community campaigns", "giving.html"]],
+      "Grow healthcare with us"]
+  ];
+
+  const chevron = '<span class="icon"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span>';
+  const links = list => list.map(([text, url]) => `<a href="${url}">${text}</a>`).join("");
+  const $ = id => document.getElementById(id);
+
+  menus.forEach(([title, one, two, promo], i) => {
+    $("desktopNav").innerHTML += `<button class="nav-btn" data-menu="${i}" aria-expanded="false">${title} ${chevron}</button>`;
+    $("megas").innerHTML += `<div class="mega" id="mega${i}"><div class="wrap">
+      <div>${links(one)}</div><div>${links(two)}</div>
+      <div class="promo"><img src="/assets/images/menu-promo-${i + 1}.webp" alt=""><h3>${promo}</h3></div>
+    </div></div>`;
+    $("drawerNav").innerHTML += `<button class="acc" aria-expanded="false">${title} ${chevron}</button>
+      <div class="panel" hidden>${links(one.concat(two))}</div>`;
+    $("footerNav").innerHTML += `<div><h3>${title}</h3>${links(one)}</div>`;
+  });
+  $("footerNav").insertAdjacentHTML("afterend",
+    '<p><a href="#contact">Contact</a> <a href="#privacy">Privacy</a> <a href="#terms">Terms</a></p>');
+  $("year").textContent = new Date().getFullYear();
+
+  function closeMegas(except) {
+    document.querySelectorAll(".nav-btn").forEach(button => {
+      const open = button === except && button.getAttribute("aria-expanded") === "false";
+      button.setAttribute("aria-expanded", open);
+      $("mega" + button.dataset.menu).classList.toggle("open", open);
+    });
+  }
+
+  function setDrawer(open) {
+    $("drawer").classList.toggle("open", open);
+    $("shade").hidden = !open;
+    $("openDrawer").setAttribute("aria-expanded", open);
+    document.body.style.overflow = open ? "hidden" : "";
+  }
+
+  function showView(name) {
+    document.querySelectorAll(".view").forEach(view => view.hidden = view.id !== name);
+    document.querySelectorAll(".tab").forEach(tab => tab.classList.toggle("active", tab.dataset.view === name));
+  }
+
+  $("openDrawer").onclick = () => setDrawer(true);
+  $("closeDrawer").onclick = () => setDrawer(false);
+  $("shade").onclick = () => setDrawer(false);
+
+  document.addEventListener("click", event => {
+    const navButton = event.target.closest(".nav-btn");
+    if (navButton) return closeMegas(navButton);
+    if (!event.target.closest(".mega")) closeMegas();
+
+    const accordion = event.target.closest(".acc");
+    if (accordion) {
+      const panel = accordion.nextElementSibling;
+      panel.hidden = !panel.hidden;
+      accordion.setAttribute("aria-expanded", !panel.hidden);
+    }
+
+    const tab = event.target.closest(".tab");
+    if (tab) showView(tab.dataset.view);
+
+    // In-page links switch views without changing browser history
+    const link = event.target.closest('a[href^="#"]');
+    if (link) {
+      event.preventDefault();
+      const id = link.getAttribute("href").slice(1);
+      closeMegas();
+      setDrawer(false);
+      if (id === "location") return $(id).scrollIntoView();
+      showView(id);
+      document.querySelector(".tabs").scrollIntoView();
+    }
+  });
+
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape") { closeMegas(); setDrawer(false); }
+  });
+
+  // Demo only: connect this to your backend before going live
+  $("contactForm").addEventListener("submit", event => {
+    event.preventDefault();
+    const name = $("name").value.trim();
+    $("success").textContent = `Thank you, ${name}. The form works, but this preview has not sent your message yet.`;
+    $("success").hidden = false;
+    event.target.reset();
+  });
+
+  // Other pages can link to utility-legal.html#privacy or #terms
+  const start = location.hash.slice(1);
+  showView(["privacy", "terms"].includes(start) ? start : "contact");
+</script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

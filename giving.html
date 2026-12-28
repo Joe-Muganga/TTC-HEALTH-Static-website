@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Giving &amp; Community Outreach | TTC Health</title>
+<style>
+  :root {
+    --blue: #0057b8; --navy: #052b5c; --deep: #0b1036; --tint: #e3f0fc;
+    --ink: #16181d; --line: #d9dde3; --ph: #e9ebee;
+    --serif: Georgia, "Times New Roman", serif;
+    --sans: "Segoe UI", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font: 16px/1.65 var(--sans); color: var(--ink); background: #fff; }
+  a { color: var(--blue); }
+  h1, h2, h3 { font-family: var(--serif); line-height: 1.25; }
+  h1 { font-size: clamp(2rem, 5vw, 2.8rem); }
+  img { display: block; width: 100%; object-fit: cover; background: var(--ph); border-radius: 8px; }
+  button, input, select, textarea { font: inherit; }
+  :focus-visible { outline: 3px solid #f5a300; outline-offset: 2px; }
+  .wrap { width: min(1180px, 100% - 32px); margin-inline: auto; }
+  .btn { display: inline-block; padding: 11px 22px; border: 1px solid var(--blue); border-radius: 28px; background: var(--blue); color: #fff; text-decoration: none; cursor: pointer; }
+  .btn.alt { background: #fff; color: var(--blue); }
+
+  header { position: sticky; top: 0; z-index: 20; background: #fff; border-bottom: 1px solid var(--line); }
+  .bar { display: flex; align-items: center; gap: 8px; min-height: 68px; }
+  .logo { font: bold 1.35rem var(--serif); color: var(--navy); text-decoration: none; margin-right: auto; }
+  .nav { display: none; }
+  .nav button { background: none; border: 0; padding: 22px 10px; cursor: pointer; }
+  .mega { position: absolute; left: 0; right: 0; top: 100%; background: #fff; box-shadow: 0 16px 24px #052b5c22; opacity: 0; visibility: hidden; transform: translateY(-8px); transition: .25s; }
+  .mega.open { opacity: 1; visibility: visible; transform: none; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 32px; padding-block: 28px; }
+  .cols a, .drawer a, footer a { display: block; padding: 5px 0; text-decoration: none; }
+  .promo img { height: 140px; }
+  .drawer { position: fixed; inset: 0 0 0 auto; width: min(340px, 90%); background: #fff; z-index: 30; padding: 20px; overflow-y: auto; transform: translateX(100%); visibility: hidden; transition: .3s; box-shadow: -8px 0 30px #0003; }
+  .drawer.open { transform: none; visibility: visible; }
+  .drawer summary { padding: 12px 0; border-bottom: 1px solid var(--line); cursor: pointer; }
+
+  .view { display: none; }
+  .view.active { display: block; animation: fade .35s; }
+  @keyframes fade { from { opacity: 0; } }
+  .hero { height: clamp(200px, 32vw, 420px); margin-block: 24px 48px; }
+  .story { display: grid; gap: 28px; margin-bottom: 56px; align-items: start; }
+  .story img { aspect-ratio: 3 / 4; max-height: 480px; }
+  .story p { margin: 10px 0 18px; max-width: 46ch; }
+  .split { display: grid; gap: 24px; margin-bottom: 56px; }
+  .ways button { display: flex; justify-content: space-between; width: 100%; padding: 13px 0; background: none; border: 0; border-bottom: 1px solid var(--line); color: var(--blue); cursor: pointer; text-align: left; }
+  .ways button:hover { padding-left: 8px; }
+  .callout { text-align: center; border-top: 1px solid var(--line); padding-block: 40px; }
+  .callout p { max-width: 52ch; margin: 8px auto; }
+  .callout a { margin: 0 10px; }
+
+  .side-layout { display: grid; gap: 32px; padding-block: 28px 48px; }
+  .side a { display: block; padding: 10px 8px; border-bottom: 1px solid var(--line); text-decoration: none; }
+  .side a[aria-current] { color: var(--ink); font-weight: 600; }
+  .faq { border-bottom: 1px solid var(--line); }
+  .faq button { width: 100%; background: none; border: 0; text-align: left; padding: 18px 0; font-size: 1.15rem; cursor: pointer; }
+  .faq button::before { content: "⌄"; display: inline-block; width: 28px; transition: transform .3s; }
+  .faq button[aria-expanded="true"]::before { transform: rotate(180deg); }
+  .answer { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: .3s; }
+  .answer > div { overflow: hidden; }
+  .answer p { padding: 0 8px 18px 28px; max-width: 70ch; }
+  .faq button[aria-expanded="true"] + .answer { grid-template-rows: 1fr; visibility: visible; }
+
+  form { display: grid; gap: 12px; max-width: 560px; margin-top: 20px; }
+  label { display: grid; gap: 4px; }
+  input, select, textarea { width: 100%; padding: 10px; border: 1px solid #8a919c; border-radius: 6px; }
+  .done { background: var(--tint); padding: 14px; border-radius: 6px; }
+  .done:empty { display: none; }
+
+  .band { background: var(--deep); color: #fff; padding-block: 34px; }
+  .band .wrap { display: flex; flex-wrap: wrap; gap: 24px; align-items: center; justify-content: space-between; }
+  .band p { max-width: 40ch; }
+  footer { background: var(--navy); color: #fff; padding-block: 40px; }
+  footer a { color: #fff; }
+  .fgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 28px; }
+  .legal { background: var(--tint); padding-block: 20px; }
+
+  dialog { margin: auto; width: min(460px, 92%); border: 0; border-radius: 10px; padding: 24px; }
+  dialog::backdrop { background: #0b103699; }
+  #toast { position: fixed; bottom: 16px; left: 16px; right: 16px; margin: auto; width: fit-content; max-width: 90%; background: var(--ink); color: #fff; padding: 10px 18px; border-radius: 6px; z-index: 40; }
+  #toast:empty { display: none; }
+
+  @media (min-width: 760px) {
+    .story { grid-template-columns: 1fr 1fr; gap: 56px; padding-inline: 64px; }
+    .story.flip img { order: 2; }
+    .split { grid-template-columns: 1fr 1fr; }
+    .side-layout { grid-template-columns: 260px 1fr; gap: 56px; }
+  }
+  @media (min-width: 1000px) { .nav { display: flex; } #burger { display: none; } }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="/">TTC Health</a>
+    <nav class="nav" id="nav" aria-label="Main"></nav>
+    <a class="btn" href="/appointments/book">Book appointment</a>
+    <button class="btn alt" id="burger" aria-label="Open menu" aria-expanded="false">☰</button>
+  </div>
+  <div id="megas"></div>
+</header>
+<aside class="drawer" id="drawer" aria-label="Mobile menu"></aside>
+
+<main>
+  <!-- OVERVIEW / PARTNER -->
+  <section class="view" id="partner">
+    <div class="wrap">
+      <h1 style="margin-top:32px">Giving &amp; Community Outreach</h1>
+      <p style="font:1.3rem var(--serif)">Extending health support together</p>
+      <img class="hero" src="/assets/images/outreach-hero.webp" alt="TTC Health team at a community medical camp">
+
+      <div class="story">
+        <img src="/assets/images/outreach-partners.webp" alt="TTC Health staff meeting partner organisations">
+        <div>
+          <h2>Partnering for community health</h2>
+          <p>We work with NGOs, companies and donors to plan medical camps, screenings and health outreach in Uganda. Partners bring support and community links. Our clinic brings the care.</p>
+          <p><a class="btn" href="/giving/contact">Propose a campaign</a></p>
+          <p><a class="btn alt" href="/giving/campaigns">See community campaigns</a></p>
+        </div>
+      </div>
+      <div class="story flip">
+        <img src="/assets/images/medical-camp.webp" alt="Health screening at an outreach camp">
+        <div>
+          <h2>Camps and screenings</h2>
+          <p>Together we agree the community, services, dates and budget before a camp begins, and how people who need follow-up will be referred.</p>
+          <a href="/giving/faq">How sponsoring a camp works ›</a>
+        </div>
+      </div>
+
+      <div class="split" id="ways">
+        <div><h2>Ways to Partner</h2><p>Choose an option to see what it involves.</p></div>
+        <div class="ways" id="wayList"></div>
+      </div>
+
+      <div class="callout">
+        <h2>Contact Us</h2>
+        <p>Our Outreach &amp; Partnerships team in Namugongo can help you shape a campaign.</p>
+        <a href="/giving/contact">Contact us ›</a>
+        <a href="/giving/faq">Frequently asked questions ›</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SIDEBAR VIEWS -->
+  <div class="wrap side-layout" id="sided" hidden>
+    <nav class="side" aria-label="Giving">
+      <a href="/giving/partner">Overview</a>
+      <a href="/giving/campaigns">Community Campaigns</a>
+      <a href="/giving/partner#ways">Ways to Partner</a>
+      <a href="/giving/contact">Contact Us</a>
+      <a href="/giving/faq">Frequently Asked Questions</a>
+    </nav>
+    <div>
+      <section class="view" id="campaigns">
+        <h1>Community Campaigns</h1>
+        <p>Medical camps, health screenings, and maternal and child outreach. Confirmed dates will be listed here.</p>
+        <p><a class="btn" href="/giving/contact">Propose a campaign</a></p>
+      </section>
+      <section class="view" id="faq">
+        <h1>Frequently asked questions</h1>
+        <p style="margin:12px 0">How organisations can work with TTC Health on community campaigns.</p>
+        <div id="faqList"></div>
+      </section>
+      <section class="view" id="contact">
+        <h1>Contact Us to Give or Collaborate</h1>
+        <p style="margin-top:12px"><strong>TTC Health Outreach &amp; Partnerships</strong><br>
+          Phone: +256 XXX XXX XXX<br>
+          Email: partnerships@example.com<br>
+          Address: [Plot and road], Namugongo, Uganda</p>
+        <form id="form">
+          <label>Your name <input name="name" required></label>
+          <label>Organisation <input name="org" required></label>
+          <label>Email <input type="email" name="email" required></label>
+          <label>Type of partnership <select name="type" id="type"></select></label>
+          <label>About your campaign <textarea name="msg" rows="4" required></textarea></label>
+          <button class="btn">Send inquiry</button>
+          <p class="done" id="done" role="status"></p>
+        </form>
+      </section>
+    </div>
+  </div>
+</main>
+
+<div class="band"><div class="wrap">
+  <h2>Reach more people, together</h2>
+  <p>Bring your organisation’s support to a community health campaign.</p>
+  <a class="btn" href="/giving/contact">Partner with us</a>
+</div></div>
+<footer><div class="wrap fgrid" id="foot"></div></footer>
+<div class="legal"><div class="wrap">
+  <a href="/legal/privacy">Patient Privacy &amp; Terms</a> &nbsp; <a href="/contact">Contact &amp; Emergency Hotline</a>
+  <p>© <span id="year"></span> TTC Health</p>
+</div></div>
+
+<dialog id="modal">
+  <h2 id="mTitle"></h2>
+  <p id="mText" style="margin:12px 0 20px"></p>
+  <button class="btn" id="mGo">Ask about this</button>
+  <button class="btn alt" id="mClose">Close</button>
+</dialog>
+<div id="toast" role="status"></div>
+
+<script>
+  const $ = id => document.getElementById(id);
+  const link = ([text, url]) => `<a href="${url}">${text}</a>`;
+
+  // Menus: [label, column 1, column 2, promo image]
+  const menus = [
+    ["Care at TTC",
+      [["All services","/services"],["Consultation","/services/consultation"],["Pharmacy","/services/pharmacy"],["Reception & Cashier","/services/reception-billing"],["Emergency Ward","/services/emergency"]],
+      [["Laboratory","/services/laboratory"],["Ultrasound & Imaging","/services/ultrasound-imaging"],["Injection Room","/services/injection-room"],["General Ward","/services/ward"],["Patient pathway","/appointments/patient-pathway"]],
+      "clinic-reception"],
+    ["Health Library",
+      [["A–Z Index","/health-library/a-z"],["Symptom Guide","/health-library/symptoms"],["Diseases & Conditions","/health-library"]],
+      [["Articles & Health Tips","/education/articles"],["Video Library","/education/videos"],["Prep guides","/appointments/prep-guides"]],
+      "health-library"],
+    ["TTC Ecosystem",
+      [["The Total Care Clinic","/about/clinic"],["TTC School of Health Business","/about/school-of-health"]],
+      [["TTC Health Business Developers","/about/business-developers"],["Digi-Health","/about/digi-health"],["Manager.TTC","/about/digi-health/manager-ttc"]],
+      "ttc-family"],
+    ["Affiliate & Invest",
+      [["Affiliate With TTC Health","/partnerships/affiliate"]],
+      [["Invest in Healthcare","/partnerships/invest"]],
+      "affiliate-invest"],
+    ["Giving",
+      [["Partner With Us","/giving/partner"],["Community Campaigns","/giving/campaigns"]],
+      [["FAQ","/giving/faq"],["Contact Us","/giving/contact"]],
+      "outreach-promo"]
+  ];
+
+  $("nav").innerHTML = menus.map((m, i) => `<button aria-expanded="false" data-menu="${i}">${m[0]} ⌄</button>`).join("");
+  $("megas").innerHTML = menus.map(([name, a, b, img]) => `
+    <div class="mega"><div class="wrap cols">
+      <div>${a.map(link).join("")}</div>
+      <div>${b.map(link).join("")}</div>
+      <div class="promo"><img src="/assets/images/${img}.webp" alt=""><h3>${name}</h3></div>
+    </div></div>`).join("");
+  $("drawer").innerHTML = `<button class="btn alt" id="shut">Close</button>` +
+    menus.map(([name, a, b]) => `<details><summary>${name}</summary>${[...a, ...b].map(link).join("")}</details>`).join("");
+  $("foot").innerHTML = menus.map(([name, a, b]) => `<div><h3>${name}</h3>${[...a, ...b].map(link).join("")}</div>`).join("");
+
+  const megas = document.querySelectorAll(".mega");
+  const triggers = document.querySelectorAll("[data-menu]");
+  function openMega(index) {
+    megas.forEach((m, i) => m.classList.toggle("open", i === index));
+    triggers.forEach((t, i) => t.setAttribute("aria-expanded", i === index));
+  }
+  triggers.forEach((t, i) => t.onclick = () => openMega(megas[i].classList.contains("open") ? -1 : i));
+  function setDrawer(open) {
+    $("drawer").classList.toggle("open", open);
+    $("burger").setAttribute("aria-expanded", open);
+  }
+  $("burger").onclick = () => setDrawer(true);
+  $("shut").onclick = () => setDrawer(false);
+
+  // Ways to partner
+  const ways = [
+    ["NGO Campaign Co-Execution", "Plan and run a campaign together, with roles and budget agreed in writing."],
+    ["Corporate Health Sponsorships", "Sponsor health activities for staff or a neighbouring community."],
+    ["Medical Camps & Screenings", "Fund or co-host a camp with screening and referral for follow-up."],
+    ["Maternal & Child Outreach", "Support health education and checks for mothers and children."],
+    ["In-Kind Medical Supplies", "Offer supplies or equipment. Please contact us before delivering anything."],
+    ["Community Health Education", "Support talks and materials on prevention and healthy living."]
+  ];
+  $("wayList").innerHTML = ways.map((w, i) => `<button data-way="${i}">${w[0]}<span>›</span></button>`).join("");
+  $("type").innerHTML = ways.map(w => `<option>${w[0]}</option>`).join("");
+  let chosen = 0;
+  document.querySelectorAll("[data-way]").forEach(btn => btn.onclick = () => {
+    chosen = Number(btn.dataset.way);
+    $("mTitle").textContent = ways[chosen][0];
+    $("mText").textContent = ways[chosen][1];
+    $("modal").showModal();
+  });
+  $("mClose").onclick = () => $("modal").close();
+  $("mGo").onclick = () => {
+    $("modal").close();
+    $("type").selectedIndex = chosen;
+    show("contact");
+  };
+
+  // FAQ accordions
+  const faqs = [
+    ["How can our organisation partner with TTC Health?", "Send an inquiry with your goal, the community you want to reach and your preferred timing. We then discuss scope, roles and budget."],
+    ["How do we sponsor a medical camp?", "Tell us the location, expected number of people, services and dates. We reply with a proposed plan and budget to agree before any commitment."],
+    ["Can we donate medical supplies?", "Contact us first with an item list, quantities and expiry dates, so we can confirm what can be accepted."],
+    ["How will we know what our support achieved?", "Agree the report before the campaign: for example, activities held, people reached, referrals made and how funds were used. Reports should not identify patients."],
+    ["How do we submit a campaign proposal?", 'Use the <a href="/giving/contact">inquiry form</a> with a short summary. We may ask for more detail.']
+  ];
+  $("faqList").innerHTML = faqs.map(([q, a], i) => `
+    <div class="faq">
+      <button aria-expanded="${i === 0}" aria-controls="a${i}">${q}</button>
+      <div class="answer" id="a${i}"><div><p>${a}</p></div></div>
+    </div>`).join("");
+  document.querySelectorAll(".faq button").forEach(btn => btn.onclick = () =>
+    btn.setAttribute("aria-expanded", btn.getAttribute("aria-expanded") !== "true"));
+
+  // View switcher
+  const views = ["partner", "campaigns", "faq", "contact"];
+  function show(view, anchor, push = true) {
+    document.querySelectorAll(".view").forEach(v => v.classList.toggle("active", v.id === view));
+    $("sided").hidden = view === "partner";
+    document.querySelectorAll(".side a").forEach(a =>
+      (a.dataset.route || a.getAttribute("href")) === "/giving/" + view ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
+    if (push) history.pushState(null, "", "#" + view);
+    anchor ? $(anchor).scrollIntoView({ behavior: "smooth" }) : scrollTo(0, 0);
+  }
+
+  // All link clicks. Pages not built yet show their route instead of a 404.
+  let timer;
+  document.addEventListener("click", e => {
+    if (!e.target.closest("header, .drawer")) openMega(-1);
+    const a = e.target.closest("a");
+    if (!a) return;
+    e.preventDefault();
+    openMega(-1);
+    setDrawer(false);
+    const [path, anchor] = a.getAttribute("href").split("#");
+    const view = path.replace("/giving/", "");
+    if (views.includes(view)) return show(view, anchor);
+    $("toast").textContent = "This will open " + path;
+    clearTimeout(timer);
+    timer = setTimeout(() => $("toast").textContent = "", 2500);
+  });
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape") { openMega(-1); setDrawer(false); }
+  });
+
+  $("form").onsubmit = e => {
+    e.preventDefault();
+    const name = new FormData(e.target).get("name");
+    $("done").textContent = `Thank you, ${name}. Your details passed the check. This demo has not sent them yet.`;
+    e.target.reset();
+  };
+
+  const fromHash = () => show(views.includes(location.hash.slice(1)) ? location.hash.slice(1) : "partner", null, false);
+  addEventListener("popstate", fromHash);
+  $("year").textContent = new Date().getFullYear();
+  fromHash();
+</script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

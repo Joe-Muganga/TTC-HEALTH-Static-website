@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Affiliate &amp; Invest | TTC Health</title>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:wght@600&display=swap" rel="stylesheet">
+<style>
+  /* Swap these tokens for the ones in your index.html */
+  :root { --navy:#002b5c; --blue:#0057a8; --tint:#eef5fb; --ink:#1d2733; --line:#d5dee8; --white:#fff; --accent:#ffc845; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html { scroll-behavior:smooth; }
+  body { font:17px/1.6 "Source Sans 3",Arial,sans-serif; color:var(--ink); }
+  h1,h2,h3 { font-family:"Source Serif 4",Georgia,serif; line-height:1.2; color:var(--navy); margin-bottom:12px; }
+  h1 { font-size:clamp(2rem,5vw,3.2rem); }
+  h2 { font-size:clamp(1.6rem,3vw,2.2rem); }
+  a { color:var(--blue); }
+  img { max-width:100%; display:block; }
+  :focus-visible { outline:3px solid var(--accent); outline-offset:2px; }
+  .wrap { max-width:1140px; margin:auto; padding:0 20px; }
+  section { padding:56px 0; scroll-margin-top:72px; }
+  ul { list-style:none; }
+
+  header { position:sticky; top:0; z-index:20; background:var(--white); border-bottom:1px solid var(--line); }
+  .bar { display:flex; align-items:center; justify-content:space-between; min-height:68px; }
+  .logo { font-weight:700; font-size:1.4rem; color:var(--navy); text-decoration:none; }
+  nav { display:none; }
+  .navbtn, .burger, .acc { background:none; border:0; font:inherit; color:var(--navy); cursor:pointer; }
+  .navbtn { padding:22px 8px; font-weight:600; border-bottom:3px solid transparent; }
+  .navbtn[aria-expanded="true"] { border-color:var(--blue); }
+  .mega { position:absolute; left:0; right:0; top:100%; background:var(--white); box-shadow:0 14px 24px #002b5c22; opacity:0; visibility:hidden; transform:translateY(-8px); transition:.25s; }
+  .mega.open { opacity:1; visibility:visible; transform:none; }
+  .mega .wrap { display:grid; grid-template-columns:1fr 1fr 1fr; gap:32px; padding-top:24px; padding-bottom:28px; }
+  .mega a { display:block; padding:6px 0; text-decoration:none; }
+  .promo { background:var(--tint); padding:14px; }
+  .promo img { width:100%; height:110px; object-fit:cover; background:var(--line); }
+
+  .drawer { position:fixed; inset:0 0 0 auto; width:min(340px,88%); background:var(--white); z-index:40; padding:20px; overflow:auto; transform:translateX(100%); visibility:hidden; transition:.3s; }
+  .drawer.open { transform:none; visibility:visible; box-shadow:0 0 0 100vmax #0007; }
+  .acc { display:block; width:100%; text-align:left; padding:12px 0; font-weight:600; border-bottom:1px solid var(--line); }
+  .panel { max-height:0; overflow:hidden; visibility:hidden; transition:.3s; }
+  .panel.open { max-height:700px; visibility:visible; }
+  .panel a { display:block; padding:8px 12px; text-decoration:none; }
+
+  .hero { background:var(--tint); }
+  .hero .wrap, .two { display:grid; gap:32px; }
+  .hero img { width:100%; aspect-ratio:4/3; object-fit:cover; background:var(--line); }
+  .btns { display:flex; flex-wrap:wrap; gap:12px; margin-top:24px; }
+  .btn { display:inline-block; padding:12px 22px; border:2px solid var(--blue); border-radius:4px; background:var(--blue); color:var(--white); font:700 1rem "Source Sans 3",Arial,sans-serif; cursor:pointer; text-decoration:none; }
+  .btn.alt, .btn[aria-pressed="false"] { background:var(--white); color:var(--blue); }
+  .track { border:1px solid var(--line); border-top:6px solid var(--line); padding:28px; transition:border-color .3s, background .3s; scroll-margin-top:84px; }
+  .track.active { border-top-color:var(--blue); background:var(--tint); }
+  .track ul { list-style:disc; padding-left:20px; margin:14px 0 22px; }
+
+  .steps { display:grid; gap:24px; counter-reset:s; margin-top:24px; }
+  .steps li { counter-increment:s; border-top:3px solid var(--navy); padding-top:14px; }
+  .steps h3::before { content:counter(s) ". "; }
+  .tag { display:inline-block; font-size:.85rem; background:#fff3cd; padding:2px 8px; }
+
+  .formbox { background:var(--tint); }
+  form, .done { max-width:720px; background:var(--white); border:1px solid var(--line); padding:24px; margin-top:20px; }
+  label { display:block; font-weight:600; margin-bottom:14px; }
+  input, select, textarea { display:block; width:100%; margin-top:4px; padding:11px; font:inherit; border:1px solid #8a9aad; border-radius:4px; }
+  [hidden] { display:none !important; }
+
+  .giving { background:var(--navy); color:var(--white); }
+  .giving h2 { color:var(--white); }
+  footer { padding:40px 0; background:var(--tint); }
+  footer .wrap { display:grid; gap:24px; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); }
+  footer a { display:block; text-decoration:none; padding:3px 0; }
+  .toast { position:fixed; left:50%; bottom:20px; transform:translate(-50%,200%); visibility:hidden; background:var(--ink); color:var(--white); padding:12px 18px; border-radius:4px; transition:.3s; z-index:50; }
+  .toast.show { transform:translate(-50%,0); visibility:visible; }
+
+  @media (min-width:800px) { .hero .wrap, .two { grid-template-columns:1fr 1fr; } .hero .wrap { align-items:center; } .steps { grid-template-columns:repeat(4,1fr); } }
+  @media (min-width:1080px) { nav { display:flex; gap:6px; } .burger { display:none; } }
+  @media (prefers-reduced-motion:reduce) { * { transition:none !important; scroll-behavior:auto !important; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="/">TTC Health</a>
+    <nav id="nav" aria-label="Main"></nav>
+    <button class="burger" id="burger" aria-expanded="false" aria-controls="drawer">☰ Menu</button>
+  </div>
+  <div id="megas"></div>
+</header>
+<aside class="drawer" id="drawer" aria-label="Mobile menu">
+  <button class="acc" id="close">✕ Close</button>
+  <div id="mobile"></div>
+</aside>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <h1>Affiliate &amp; Invest with TTC Health</h1>
+        <p>Open a TTC Health clinic where you are, or fund a healthcare facility that our team sets up and runs.</p>
+        <div class="btns">
+          <button class="btn" data-track="affiliate">Affiliate a Clinic</button>
+          <button class="btn alt" data-track="invest">Invest Hands-Free</button>
+        </div>
+      </div>
+      <img src="/assets/images/partnership-meeting.webp" alt="TTC Health partnership discussion">
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap two">
+      <article class="track active" id="affiliate">
+        <h2>Affiliate With TTC Health</h2>
+        <p>For healthcare operators and entrepreneurs who want to run a clinic in their own location.</p>
+        <ul>
+          <li>TTC Health branding and brand alignment</li>
+          <li>Operational playbooks and systems</li>
+          <li>Staff training through TTC School of Health Business</li>
+          <li>Digital operations tools, including Manager.TTC from Digi-Health</li>
+        </ul>
+        <button class="btn" data-form="affiliate">Start an affiliation inquiry</button>
+      </article>
+      <article class="track" id="invest">
+        <h2>Invest in Managed Facilities</h2>
+        <p>For investors who want to fund and own a health facility without managing it day to day.</p>
+        <ul>
+          <li>Turnkey facility setup and staffing</li>
+          <li>Operational oversight through TTC Health Business Developers</li>
+          <li>Structured performance and financial reporting</li>
+          <li>Hands-off governance, with decision rights agreed in writing</li>
+        </ul>
+        <button class="btn" data-form="invest">Request an investor briefing</button>
+      </article>
+    </div>
+  </section>
+
+  <section id="how">
+    <div class="wrap">
+      <h2>How it works</h2>
+      <p class="tag">Placeholder process: timelines, fees and terms are agreed during discussions.</p>
+      <ol class="steps">
+        <li><h3>Inquiry</h3><p>You tell us your goals, location and preferred track.</p></li>
+        <li><h3>Feasibility review</h3><p>We assess the site, local demand, licensing needs and budget.</p></li>
+        <li><h3>Setup and launch</h3><p>After agreement, we prepare the facility, team and systems.</p></li>
+        <li><h3>Ongoing support</h3><p>Affiliates receive guidance. Investors receive management and reports.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="formbox" id="inquiry">
+    <div class="wrap">
+      <h2 id="formTitle">Clinic Affiliation Inquiry</h2>
+      <div class="btns">
+        <button class="btn" type="button" data-mode="affiliate" aria-pressed="true">Clinic affiliation</button>
+        <button class="btn" type="button" data-mode="invest" aria-pressed="false">Investor briefing</button>
+      </div>
+      <form id="form">
+        <label>Full name<input name="name" required autocomplete="name"></label>
+        <label>Email or phone number<input name="contact" required></label>
+        <label>Organization or role<input name="org" required></label>
+        <label>Target location or region<input name="region" required></label>
+        <label>Partnership track
+          <select id="track" name="track">
+            <option value="affiliate">Affiliate a clinic</option>
+            <option value="invest">Invest in a managed facility</option>
+          </select>
+        </label>
+        <label>Notes<textarea name="notes" rows="4"></textarea></label>
+        <p>See our <a href="/legal/privacy">Patient Privacy &amp; Terms</a>.</p>
+        <button class="btn" id="send">Send affiliation inquiry</button>
+      </form>
+      <div class="done" id="done" role="status" tabindex="-1" hidden>
+        <h3>Form completed (preview)</h3>
+        <p id="summary"></p>
+        <p>Nothing has been sent or saved yet. Connect this form to your backend before going live.</p>
+        <button class="btn alt" id="again">Fill in another</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="giving">
+    <div class="wrap">
+      <h2>Giving &amp; Community Outreach</h2>
+      <p>Partner with us on medical camps, screenings and community health campaigns.</p>
+      <div class="btns">
+        <a class="btn alt" href="/giving/partner">Give or partner</a>
+        <a class="btn alt" href="/giving/campaigns">See campaigns</a>
+      </div>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap" id="foot"></div></footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+  // [menu title, column 1, column 2, image file]; each link is [label, path]
+  const menus = [
+    ["Patient Care", [["All services","/services"],["Reception & Cashier","/services/reception-billing"],["Consultation","/services/consultation"],["Pharmacy","/services/pharmacy"],["Laboratory","/services/laboratory"]],
+      [["Ultrasound & Imaging","/services/ultrasound-imaging"],["Injection Room","/services/injection-room"],["General Ward","/services/ward"],["Emergency Ward","/services/emergency"]], "clinic-reception"],
+    ["Health Library", [["Diseases & Conditions","/health-library"],["A–Z Index","/health-library/a-z"]], [["Symptom Guide","/health-library/symptoms"]], "health-library"],
+    ["Appointments", [["Book an Appointment","/appointments/book"],["What to Expect","/appointments/patient-pathway"]], [["Lab & Scan Preparation","/appointments/prep-guides"],["Hours & Directions","/contact"]], "appointments"],
+    ["Education", [["Articles & Health Tips","/education/articles"]], [["Video Library","/education/videos"]], "health-education"],
+    ["About TTC", [["The Total Care Clinic","/about/clinic"],["TTC School of Health Business","/about/school-of-health"]], [["TTC Health Business Developers","/about/business-developers"],["Digi-Health","/about/digi-health"],["Manager.TTC","/about/digi-health/manager-ttc"]], "ttc-family"],
+    ["Affiliate & Invest", [["Overview","/partnerships"],["Affiliate With TTC Health","/partnerships/affiliate"]], [["Invest in Managed Facilities","/partnerships/invest"]], "partnership-promo"],
+    ["Giving", [["Give or Partner","/giving/partner"],["Community Health Campaigns","/giving/campaigns"]], [["Giving FAQ","/giving/faq"],["Contact Us to Give","/giving/contact"]], "community-outreach"]
+  ];
+  const $ = s => document.querySelector(s);
+  const $$ = s => document.querySelectorAll(s);
+  const links = list => list.map(([t, h]) => `<a href="${h}">${t}</a>`).join("");
+
+  menus.forEach(([title, a, b, img], i) => {
+    $("#nav").insertAdjacentHTML("beforeend", `<button class="navbtn" data-menu="${i}" aria-expanded="false">${title}</button>`);
+    $("#megas").insertAdjacentHTML("beforeend", `<div class="mega" id="mega${i}"><div class="wrap"><div>${links(a)}</div><div>${links(b)}</div><div class="promo"><img src="/assets/images/${img}.webp" alt=""><a href="${a[0][1]}">Explore ${title}</a></div></div></div>`);
+    $("#mobile").insertAdjacentHTML("beforeend", `<button class="acc" aria-expanded="false">${title} ▾</button><div class="panel">${links(a.concat(b))}</div>`);
+  });
+  [4, 5, 6].forEach(i => {
+    $("#foot").insertAdjacentHTML("beforeend", `<div><h3>${menus[i][0]}</h3>${links(menus[i][1].concat(menus[i][2]))}</div>`);
+  });
+  $("#foot").insertAdjacentHTML("beforeend", `<div><h3>The Total Care Clinic</h3><p>Namugongo, Uganda</p>${links([["Contact & Emergency Hotline","/contact"],["Privacy & Terms","/legal/privacy"]])}</div>`);
+
+  function openMenu(i) {
+    $$(".navbtn").forEach((b, n) => {
+      b.setAttribute("aria-expanded", n === i);
+      $("#mega" + n).classList.toggle("open", n === i);
+    });
+  }
+  function drawer(open) {
+    $("#drawer").classList.toggle("open", open);
+    $("#burger").setAttribute("aria-expanded", open);
+    document.body.style.overflow = open ? "hidden" : "";
+  }
+  function setMode(mode) {
+    const invest = mode === "invest";
+    $("#track").value = mode;
+    $("#formTitle").textContent = invest ? "Managed Facility Investor Briefing" : "Clinic Affiliation Inquiry";
+    $("#send").textContent = invest ? "Request investor briefing" : "Send affiliation inquiry";
+    $$("[data-mode]").forEach(b => b.setAttribute("aria-pressed", b.dataset.mode === mode));
+    $$(".track").forEach(t => t.classList.toggle("active", t.id === mode));
+  }
+  const go = id => $("#" + id).scrollIntoView();
+
+  let timer;
+  document.addEventListener("click", e => {
+    const nav = e.target.closest(".navbtn");
+    if (nav) return openMenu(nav.getAttribute("aria-expanded") === "true" ? -1 : +nav.dataset.menu);
+    if (!e.target.closest(".mega")) openMenu(-1);
+
+    const acc = e.target.closest(".acc[aria-expanded]");
+    if (acc) acc.setAttribute("aria-expanded", acc.nextElementSibling.classList.toggle("open"));
+    if (e.target.closest("#burger")) drawer(true);
+    else if (e.target.closest("#close") || !e.target.closest("#drawer")) drawer(false);
+
+    const t = e.target.closest("[data-track], [data-form], [data-mode]");
+    if (t) {
+      setMode(t.dataset.track || t.dataset.form || t.dataset.mode);
+      if (t.dataset.track) go(t.dataset.track);
+      if (t.dataset.form) go("inquiry");
+    }
+
+    // Preview behaviour: scroll on this page, or show where the link will go
+    const link = e.target.closest('a[href^="/"]');
+    if (!link) return;
+    e.preventDefault();
+    openMenu(-1);
+    drawer(false);
+    const path = link.getAttribute("href");
+    if (path.startsWith("/partnerships")) {
+      const mode = path.split("/")[2];
+      if (mode) setMode(mode);
+      mode ? go(mode) : window.scrollTo(0, 0);
+    } else {
+      $("#toast").textContent = "Preview: this link opens " + path;
+      $("#toast").classList.add("show");
+      clearTimeout(timer);
+      timer = setTimeout(() => $("#toast").classList.remove("show"), 2500);
+    }
+  });
+  document.addEventListener("keydown", e => { if (e.key === "Escape") { openMenu(-1); drawer(false); } });
+  $("#track").addEventListener("change", e => setMode(e.target.value));
+  $("#form").addEventListener("submit", e => {
+    e.preventDefault();
+    const data = new FormData(e.target);
+    $("#summary").textContent = `${data.get("name")}, ${$("#formTitle").textContent} for ${data.get("region")}.`;
+    e.target.hidden = true;
+    $("#done").hidden = false;
+    $("#done").focus();
+  });
+  $("#again").addEventListener("click", () => {
+    $("#form").reset();
+    $("#form").hidden = false;
+    $("#done").hidden = true;
+    setMode("affiliate");
+  });
+</script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

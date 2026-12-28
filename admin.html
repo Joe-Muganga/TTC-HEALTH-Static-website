@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>TTC Health Admin</title>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root { --navy:#0a2a4a; --teal:#0f7c82; --mint:#f2f7f8; --line:#d9e4e8; --muted:#566b7d; --red:#b42318; }
+* { box-sizing:border-box; margin:0; padding:0; }
+body { font:16px/1.45 "Source Sans 3",system-ui,sans-serif; color:var(--navy); background:var(--mint); }
+button,input,select,textarea { font:inherit; color:inherit; }
+input,select,textarea { width:100%; padding:8px 10px; border:1px solid var(--line); border-radius:6px; background:#fff; }
+:focus-visible { outline:3px solid #f0a202; outline-offset:2px; }
+.btn { padding:8px 14px; border:1px solid var(--teal); border-radius:6px; background:var(--teal); color:#fff; font-weight:600; cursor:pointer; text-decoration:none; white-space:nowrap; }
+.btn.alt { background:#fff; color:var(--teal); }
+.btn.danger { background:#fff; color:var(--red); border-color:var(--red); }
+svg.i { width:20px; height:20px; flex:none; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+.app { display:grid; grid-template-columns:232px 1fr; min-height:100vh; transition:grid-template-columns .2s; }
+.app.collapsed { grid-template-columns:68px 1fr; }
+aside { background:var(--navy); color:#fff; padding:16px 10px; overflow:hidden; }
+.brand { font-size:20px; font-weight:700; padding:0 12px 18px; white-space:nowrap; }
+nav button { display:flex; gap:12px; align-items:center; width:100%; padding:11px 13px; border:0; border-radius:6px; background:none; color:#cfdde8; cursor:pointer; white-space:nowrap; text-align:left; }
+nav button.on { background:var(--teal); color:#fff; }
+.collapsed .brand, .collapsed nav span { visibility:hidden; }
+header { display:flex; gap:10px; align-items:center; padding:10px 20px; background:#fff; border-bottom:1px solid var(--line); }
+header input { max-width:360px; margin-right:auto; }
+.icon-btn { display:flex; padding:8px; background:none; border:0; cursor:pointer; }
+.avatar { width:36px; height:36px; border-radius:50%; background:var(--navy); color:#fff; display:grid; place-items:center; flex:none; font-weight:700; }
+main { padding:24px 20px; min-width:0; }
+.view { display:none; }
+.view.on { display:block; }
+h1 { font-size:26px; margin-bottom:16px; }
+h2 { font-size:18px; margin-bottom:12px; }
+.panel { background:#fff; border:1px solid var(--line); border-radius:8px; padding:18px; margin-bottom:18px; }
+.grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px; margin-bottom:18px; }
+.grid .panel { margin:0; }
+.num { font-size:32px; font-weight:700; }
+.muted { color:var(--muted); font-size:14px; }
+.row { display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+.row > select, .row > input { width:auto; }
+.scroll { overflow-x:auto; }
+table { width:100%; border-collapse:collapse; min-width:600px; }
+th,td { text-align:left; padding:9px 8px; border-bottom:1px solid var(--line); vertical-align:top; }
+.tag { background:#fff3d6; border-radius:4px; padding:1px 7px; font-size:13px; }
+.chart { width:100%; height:auto; }
+li { list-style:none; padding:9px 0; border-bottom:1px solid var(--line); }
+label { display:block; font-weight:600; margin-bottom:10px; }
+dialog { margin:auto; width:min(420px,92vw); border:0; border-radius:10px; padding:24px; color:var(--navy); }
+dialog::backdrop { background:rgba(10,42,74,.6); }
+#login::backdrop { background:var(--navy); }
+#toast { position:fixed; right:16px; bottom:16px; background:var(--navy); color:#fff; padding:10px 16px; border-radius:6px; border:1px solid #fff; opacity:0; pointer-events:none; transition:opacity .2s; }
+#toast.on { opacity:1; }
+@media (max-width:760px) {
+  .app, .app.collapsed { grid-template-columns:1fr; }
+  aside { position:fixed; inset:0 auto 0 0; width:232px; z-index:5; transform:translateX(-100%); transition:transform .2s; }
+  .app.open aside { transform:none; }
+  .app.open .brand, .app.open nav span { visibility:visible; }
+  header { padding:10px; flex-wrap:wrap; }
+  header input { order:5; max-width:none; }
+  #menu { margin-right:auto; }
+}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+  <aside>
+    <div class="brand">TTC Health</div>
+    <nav id="nav"></nav>
+  </aside>
+  <div style="min-width:0">
+    <header>
+      <button class="icon-btn" id="menu" aria-label="Toggle sidebar"></button>
+      <input id="search" type="search" placeholder="Search submissions and media" aria-label="Search">
+      <a class="btn alt" href="index.html" target="_blank" rel="noopener">View Live Site</a>
+      <div class="avatar" title="Staff profile">ST</div>
+      <button class="btn alt" id="signout">Sign out</button>
+    </header>
+    <main>
+      <section class="view" id="overview">
+        <h1>Overview</h1>
+        <div class="grid" id="kpis"></div>
+        <div class="panel"><h2>Monthly site visits (sample data)</h2><svg class="chart" id="chart" viewBox="0 0 600 190" role="img" aria-label="Site visits, July to December"></svg></div>
+        <div class="panel"><h2>Recent activity</h2><ul id="feed"></ul></div>
+      </section>
+
+      <section class="view" id="forms">
+        <h1>Forms and submissions</h1>
+        <div class="panel">
+          <h2>Active form links</h2>
+          <div class="scroll"><table><thead><tr><th>Form</th><th>URL</th><th></th></tr></thead><tbody id="links"></tbody></table></div>
+          <form class="row" id="addLink" style="margin-top:12px">
+            <input name="label" placeholder="Form name" required aria-label="Form name">
+            <input name="url" placeholder="/path or https://" required aria-label="Form URL">
+            <button class="btn">Add link</button>
+          </form>
+        </div>
+        <div class="panel">
+          <h2>Submissions inbox</h2>
+          <div class="row">
+            <select id="fType" aria-label="Type"><option value="">All types</option><option>Patient Feedback</option><option>Appointment Request</option><option>Partnership Inquiry</option></select>
+            <select id="fStatus" aria-label="Status"><option value="">All statuses</option><option>New</option><option>In Progress</option><option>Resolved</option></select>
+          </div>
+          <div class="scroll"><table><thead><tr><th>From</th><th>Type</th><th>Message</th><th>Status</th></tr></thead><tbody id="inbox"></tbody></table></div>
+        </div>
+      </section>
+
+      <section class="view" id="media">
+        <h1>Media library</h1>
+        <div class="row" style="margin-bottom:14px">
+          <select id="mType" aria-label="Media type"><option value="">All media</option><option>PDF</option><option>Video</option><option>Image</option></select>
+          <button class="btn" id="addMedia">Add media</button>
+        </div>
+        <div class="grid" id="mediaGrid"></div>
+      </section>
+
+      <section class="view" id="content">
+        <h1>Content and quick updates</h1>
+        <div class="grid" id="contentCards"></div>
+      </section>
+
+      <section class="view" id="settings">
+        <h1>Settings and access</h1>
+        <div class="grid" id="settingCards"></div>
+        <div class="panel"><h2>Role access</h2><div class="scroll"><table><thead><tr><th>Staff</th><th>Role</th></tr></thead><tbody id="roles"></tbody></table></div></div>
+      </section>
+    </main>
+  </div>
+</div>
+
+<dialog id="login">
+  <form id="loginForm">
+    <h2>Sign in to TTC Health Admin</h2>
+    <p class="muted" style="margin-bottom:12px">Preview only. Any email and a 6-character password will open it. Do not type a real password.</p>
+    <label>Email<input type="email" required></label>
+    <label>Password<input type="password" minlength="6" required></label>
+    <button class="btn" style="width:100%">Sign in</button>
+  </form>
+</dialog>
+
+<dialog id="mediaDialog">
+  <form id="mediaForm">
+    <h2 id="mediaHeading">Add media</h2>
+    <label>Type<select name="type"><option>PDF</option><option>Video</option><option>Image</option></select></label>
+    <label>Title<input name="title" required></label>
+    <label>Choose file<input type="file" id="file" accept=".pdf,.webm,.webp"></label>
+    <label>File path or embed URL<input name="url" required></label>
+    <label>Placement (page route)<input name="place" placeholder="/education/videos" required></label>
+    <div class="row"><button class="btn">Save media</button><button type="button" class="btn alt" id="cancel">Cancel</button></div>
+  </form>
+</dialog>
+<div id="toast" role="status"></div>
+
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+const safeUrl = u => /^(https?:\/\/|\/(?!\/))\S+$/i.test(u);
+
+const defaults = {
+  links: [
+    ["Appointments", "/appointments/book"], ["Patient Feedback", "/feedback"],
+    ["Affiliate & Invest", "/partnerships"], ["Giving / NGO Campaigns", "/giving/partner"],
+    ["General Contact", "/contact"]
+  ].map(([label, url]) => ({ label, url })),
+  subs: [
+    { from: "Anonymous", type: "Patient Feedback", text: "Waiting time at reception was long.", score: 3, status: "New" },
+    { from: "Sample Patient A", type: "Patient Feedback", text: "The nurse explained my medicine clearly.", score: 5, status: "Resolved" },
+    { from: "Sample Patient B", type: "Appointment Request", text: "Ultrasound scan, Tuesday morning.", status: "New" },
+    { from: "Sample Patient C", type: "Appointment Request", text: "Consultation this week.", status: "In Progress" },
+    { from: "Sample NGO", type: "Partnership Inquiry", text: "Interested in a community screening camp.", status: "New" }
+  ],
+  media: [
+    { type: "PDF", title: "Lab test preparation guide", url: "/assets/docs/lab-prep-guide.pdf", place: "/appointments/prep-guides" },
+    { type: "Video", title: "Your first visit", url: "/assets/videos/first-visit.webm", place: "/education/videos" },
+    { type: "Image", title: "Clinic reception", url: "/assets/images/clinic-reception.webp", place: "/about/clinic" }
+  ],
+  content: {
+    "Emergency Hotline": "+256 700 000 000",
+    "Opening Hours": "Add opening hours",
+    "Top Announcement Banner": "Add announcement",
+    "Total Care Clinic email": "clinic@example.com",
+    "School of Health Business email": "school@example.com",
+    "Business Developers email": "developers@example.com",
+    "Digi-Health email": "digihealth@example.com",
+    "Manager.TTC download link": "/about/digi-health/manager-ttc"
+  },
+  settings: {
+    "Analytics ID (GA4 or Plausible)": "",
+    "Supabase URL": "YOUR_SUPABASE_URL",
+    "Supabase anon key": "YOUR_SUPABASE_ANON_KEY"
+  },
+  roles: [["You", "Admin"], ["Reception staff", "Inbox only"], ["Content staff", "Editor"]]
+};
+
+let data = structuredClone(defaults);
+try { data = { ...data, ...JSON.parse(localStorage.getItem("ttcAdmin")) }; } catch (e) {}
+
+let toastTimer;
+function toast(message) {
+  $("toast").textContent = message;
+  $("toast").classList.add("on");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => $("toast").classList.remove("on"), 2500);
+}
+function save(message) {
+  try { localStorage.setItem("ttcAdmin", JSON.stringify(data)); }
+  catch (e) { message += " (this session only)"; }
+  render();
+  toast(message);
+}
+
+const icons = {
+  overview: "M4 13h6V4H4zM14 20h6V4h-6zM4 20h6v-3H4z",
+  forms: "M4 5h16v14H4zM4 13h5l1 3h4l1-3h5",
+  media: "M3 5h18v14H3zM3 16l5-5 4 4 3-3 6 6",
+  content: "M4 20h4L19 9l-4-4L4 16zM13 7l4 4",
+  settings: "M4 7h10M18 7h2M4 17h2M10 17h10M16 5v4M8 15v4",
+  menu: "M4 6h16M4 12h16M4 18h16"
+};
+const icon = name => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${icons[name]}"/></svg>`;
+const names = { overview: "Overview", forms: "Forms", media: "Media library", content: "Content", settings: "Settings" };
+$("nav").innerHTML = Object.entries(names).map(([k, v]) => `<button data-view="${k}" title="${v}">${icon(k)}<span>${v}</span></button>`).join("");
+$("menu").innerHTML = icon("menu");
+
+function show(view) {
+  document.querySelectorAll(".view").forEach(s => s.classList.toggle("on", s.id === view));
+  document.querySelectorAll("nav button").forEach(b => b.classList.toggle("on", b.dataset.view === view));
+  $("app").classList.remove("open");
+}
+
+function fieldCards(group) {
+  return Object.entries(data[group]).map(([key, value]) => `
+    <form class="panel" data-group="${group}" data-key="${esc(key)}">
+      <label>${esc(key)}<textarea rows="2">${esc(value)}</textarea></label>
+      <button class="btn">Save</button>
+    </form>`).join("");
+}
+
+function render() {
+  const q = $("search").value.toLowerCase();
+  const match = item => Object.values(item).join(" ").toLowerCase().includes(q);
+  const open = type => data.subs.filter(s => s.type === type && s.status !== "Resolved").length;
+  const scores = data.subs.filter(s => s.score).map(s => s.score);
+
+  $("kpis").innerHTML = [
+    ["Appointment requests", open("Appointment Request"), "Not yet resolved"],
+    ["Feedback score", (scores.reduce((a, b) => a + b, 0) / scores.length).toFixed(1) + " / 5", "Sample ratings"],
+    ["Active inquiries", open("Partnership Inquiry"), "Partnership inquiries"],
+    ["Marketplace clicks", 128, "Sample figure"]
+  ].map(([t, n, note]) => `<div class="panel">${t}<div class="num">${n}</div><div class="muted">${note}</div></div>`).join("");
+
+  $("links").innerHTML = data.links.map((l, i) => `<tr><td>${esc(l.label)}</td>
+    <td><input id="link${i}" value="${esc(l.url)}" aria-label="URL for ${esc(l.label)}"></td>
+    <td><button class="btn alt" data-link="${i}">Update</button></td></tr>`).join("");
+
+  const rows = data.subs.map((s, i) => ({ ...s, i })).filter(s =>
+    (!$("fType").value || s.type === $("fType").value) &&
+    (!$("fStatus").value || s.status === $("fStatus").value) && match(s));
+  $("inbox").innerHTML = rows.map(s => `<tr>
+    <td>${s.from === "Anonymous" ? '<span class="tag">Anonymous</span>' : esc(s.from)}</td>
+    <td>${s.type}</td><td>${esc(s.text)}</td>
+    <td><select data-status="${s.i}" aria-label="Status">${["New", "In Progress", "Resolved"].map(o => `<option ${o === s.status ? "selected" : ""}>${o}</option>`).join("")}</select></td></tr>`).join("")
+    || '<tr><td colspan="4">No submissions match. Clear the search or filters.</td></tr>';
+
+  $("mediaGrid").innerHTML = data.media.map((m, i) => ({ ...m, i }))
+    .filter(m => (!$("mType").value || m.type === $("mType").value) && match(m))
+    .map(m => `<article class="panel"><span class="tag">${m.type}</span><h2>${esc(m.title)}</h2>
+      <p class="muted" style="overflow-wrap:anywhere">${esc(m.url)}<br>Shown on ${esc(m.place)}</p>
+      <div class="row" style="margin-top:10px"><button class="btn alt" data-copy="${m.i}">Copy link</button>
+      <button class="btn alt" data-edit="${m.i}">Edit placement</button>
+      <button class="btn danger" data-del="${m.i}">Delete</button></div></article>`).join("")
+    || "<p>No media found. Add a file or clear the filters.</p>";
+
+  $("contentCards").innerHTML = fieldCards("content");
+  $("settingCards").innerHTML = fieldCards("settings") +
+    '<div class="panel"><h2>Supabase status</h2><span class="tag">Not connected</span></div>';
+  $("roles").innerHTML = data.roles.map(([who, role], i) => `<tr><td>${who}</td>
+    <td><select data-role="${i}" aria-label="Role for ${who}">${["Admin", "Editor", "Inbox only"].map(o => `<option ${o === role ? "selected" : ""}>${o}</option>`).join("")}</select></td></tr>`).join("");
+}
+
+// Chart and activity feed (sample data)
+$("chart").innerHTML = [["Jul", 60], ["Aug", 75], ["Sep", 70], ["Oct", 105], ["Nov", 120], ["Dec", 150]]
+  .map(([month, n], i) => `<rect x="${i * 100 + 25}" y="${165 - n}" width="50" height="${n}" rx="3" fill="#0f7c82"/>
+    <text x="${i * 100 + 50}" y="${158 - n}" text-anchor="middle" font-size="12">${n * 10}</text>
+    <text x="${i * 100 + 50}" y="184" text-anchor="middle" font-size="13">${month}</text>`).join("");
+$("feed").innerHTML = ["New appointment request for an ultrasound scan", "Anonymous patient feedback received", "Partnership inquiry from Sample NGO", "Lab preparation guide added to the media library"]
+  .map(t => `<li>${t}</li>`).join("");
+
+let editing = null;
+function openMedia(index) {
+  editing = index;
+  const form = $("mediaForm");
+  form.reset();
+  $("mediaHeading").textContent = index === null ? "Add media" : "Edit media";
+  if (index !== null) for (const [k, v] of Object.entries(data.media[index])) form.elements[k].value = v;
+  $("mediaDialog").showModal();
+}
+
+document.addEventListener("click", e => {
+  const b = e.target.closest("button");
+  if (!b) return;
+  const d = b.dataset;
+  if (d.view) show(d.view);
+  if (d.link) {
+    const url = $("link" + d.link).value.trim();
+    if (!safeUrl(url)) return toast("Use a /path or an https:// link");
+    data.links[d.link].url = url;
+    save("Link updated");
+  }
+  if (d.copy) {
+    const url = data.media[d.copy].url;
+    navigator.clipboard?.writeText(url).then(() => toast("Link copied"), () => toast("Copy blocked: " + url));
+  }
+  if (d.edit) openMedia(Number(d.edit));
+  if (d.del) {
+    if (!d.sure) { b.dataset.sure = 1; b.textContent = "Confirm delete"; return; }
+    data.media.splice(d.del, 1);
+    save("Media deleted");
+  }
+});
+
+document.addEventListener("change", e => {
+  const d = e.target.dataset;
+  if (d.status) { data.subs[d.status].status = e.target.value; save("Status updated"); }
+  if (d.role) { data.roles[d.role][1] = e.target.value; save("Role updated"); }
+});
+
+document.addEventListener("submit", e => {
+  const form = e.target;
+  if (form.dataset.group) {
+    e.preventDefault();
+    data[form.dataset.group][form.dataset.key] = form.querySelector("textarea").value.trim();
+    save("Saved");
+  }
+});
+
+$("addLink").onsubmit = e => {
+  e.preventDefault();
+  const item = Object.fromEntries(new FormData(e.target));
+  if (!safeUrl(item.url)) return toast("Use a /path or an https:// link");
+  data.links.push(item);
+  e.target.reset();
+  save("Link added");
+};
+
+$("mediaForm").onsubmit = e => {
+  e.preventDefault();
+  const item = Object.fromEntries(new FormData(e.target));
+  if (!safeUrl(item.url)) return toast("Use a /path or an https:// link");
+  if (editing === null) data.media.unshift(item); else data.media[editing] = item;
+  $("mediaDialog").close();
+  save("Media saved");
+};
+
+$("file").onchange = e => {
+  const file = e.target.files[0];
+  if (!file) return;
+  const ext = file.name.split(".").pop().toLowerCase();
+  const kind = { pdf: ["PDF", "docs"], webm: ["Video", "videos"], webp: ["Image", "images"] }[ext];
+  if (!kind) { e.target.value = ""; return toast("Choose a .pdf, .webm or .webp file"); }
+  const form = $("mediaForm");
+  form.elements.type.value = kind[0];
+  form.elements.url.value = `/assets/${kind[1]}/${file.name.replace(/\s+/g, "-")}`;
+};
+
+$("addMedia").onclick = () => openMedia(null);
+$("cancel").onclick = () => $("mediaDialog").close();
+$("menu").onclick = () => $("app").classList.toggle(matchMedia("(max-width:760px)").matches ? "open" : "collapsed");
+$("search").oninput = () => {
+  if (!$("forms").classList.contains("on") && !$("media").classList.contains("on")) show("forms");
+  render();
+};
+["fType", "fStatus", "mType"].forEach(id => $(id).onchange = render);
+
+// Mock sign-in: replace with Supabase Auth before going live
+let signedIn = false;
+$("loginForm").onsubmit = e => { e.preventDefault(); signedIn = true; e.target.reset(); $("login").close(); };
+$("login").oncancel = e => e.preventDefault();
+$("login").onclose = () => { if (!signedIn) $("login").showModal(); };
+$("signout").onclick = () => { signedIn = false; $("login").showModal(); };
+
+render();
+show("overview");
+$("login").showModal();
+</script>
+<script type="module" src="js/main.js"></script>
+<script type="module" src="js/admin.js"></script>
+</body>
+</html>

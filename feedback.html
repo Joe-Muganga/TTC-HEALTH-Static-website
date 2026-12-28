@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Feedback &amp; Patient Experience | TTC Health</title>
+<style>
+/* Replace these tokens with the ones from your approved index.html */
+:root { --primary:#003da5; --dark:#00205b; --accent:#0b7a75; --bg:#fff; --soft:#f3f6fa; --text:#1b2430; --line:#d5dde8; --error:#b42318; --font:"Segoe UI",Arial,sans-serif; }
+* { box-sizing:border-box; margin:0; padding:0; }
+body { font-family:var(--font); color:var(--text); background:var(--bg); line-height:1.55; }
+a { color:var(--primary); }
+[hidden] { display:none !important; }
+:focus-visible { outline:3px solid var(--accent); outline-offset:2px; }
+.wrap { width:min(1140px, 100% - 32px); margin:auto; }
+header { position:sticky; top:0; z-index:20; background:var(--bg); border-bottom:1px solid var(--line); }
+.bar { display:flex; align-items:center; justify-content:space-between; min-height:68px; }
+.logo { font-weight:800; font-size:1.4rem; text-decoration:none; color:var(--dark); }
+#nav { display:none; }
+.top { background:none; border:0; font:600 .92rem var(--font); padding:23px 9px; cursor:pointer; }
+.mega { position:absolute; left:0; right:0; top:100%; background:var(--bg); border-bottom:3px solid var(--primary); box-shadow:0 16px 24px #00205b1f; opacity:0; visibility:hidden; transform:translateY(-8px); transition:.25s; }
+.mega.open { opacity:1; visibility:visible; transform:none; }
+.cols { display:grid; grid-template-columns:1fr 1fr 1fr; gap:28px; padding:28px 0; }
+.cols a, #drawer a { display:block; padding:7px 0; text-decoration:none; }
+.promo { background:var(--soft); }
+.promo img { display:block; width:100%; height:130px; object-fit:cover; background:var(--line); }
+.promo a { padding:12px; font-weight:700; }
+#burger, #close { font:600 1rem var(--font); background:none; border:1px solid var(--line); padding:8px 14px; cursor:pointer; }
+#drawer { position:fixed; inset:0 0 0 auto; width:min(340px,88%); background:var(--bg); z-index:40; padding:18px; overflow-y:auto; transform:translateX(100%); visibility:hidden; transition:.3s; }
+#drawer.open { transform:none; visibility:visible; box-shadow:0 0 0 100vmax #0008; }
+summary { padding:13px 0; font-weight:700; border-bottom:1px solid var(--line); cursor:pointer; }
+.hero { background:var(--soft); padding:40px 0; }
+h1 { color:var(--dark); font-size:clamp(1.8rem,5vw,2.6rem); line-height:1.2; }
+.urgent { margin-top:18px; border-left:5px solid var(--error); background:var(--bg); padding:12px 16px; max-width:760px; }
+main { max-width:760px; padding:30px 0 50px; }
+.tabs { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:26px; }
+.tabs button { border:1px solid var(--primary); background:var(--bg); color:var(--primary); border-radius:30px; padding:9px 16px; font:600 .9rem var(--font); cursor:pointer; transition:.2s; }
+.tabs button[aria-selected="true"] { background:var(--primary); color:#fff; }
+form { display:grid; gap:18px; }
+fieldset { border:0; display:grid; gap:14px; min-width:0; }
+label, legend { font-weight:600; display:block; }
+input:not([type=radio]):not([type=checkbox]), select, textarea { display:block; width:100%; margin-top:6px; padding:11px; border:1px solid #8290a5; border-radius:4px; font:1rem var(--font); }
+.invalid { border-color:var(--error) !important; }
+.stars { display:flex; flex-direction:row-reverse; justify-content:flex-end; }
+.stars input { position:absolute; opacity:0; }
+.stars label { font-size:2.2rem; color:#aab4c4; cursor:pointer; padding:0 3px; }
+.stars input:checked ~ label, .stars label:hover, .stars label:hover ~ label { color:#e09b00; }
+.stars input:focus-visible + label { outline:3px solid var(--accent); }
+.check { display:flex; gap:10px; align-items:center; }
+.submit { background:var(--primary); color:#fff; border:0; border-radius:4px; padding:14px; font:700 1rem var(--font); cursor:pointer; }
+#error { color:var(--error); font-weight:600; }
+#done { background:var(--soft); border-top:5px solid var(--accent); padding:24px; }
+.giving { background:var(--accent); color:#fff; padding:36px 0; }
+.giving a { display:inline-block; margin-top:14px; background:#fff; padding:11px 18px; border-radius:4px; font-weight:700; text-decoration:none; }
+footer { background:var(--dark); color:#fff; padding:36px 0; }
+footer a { color:#fff; display:inline-block; margin:6px 18px 6px 0; }
+@media (min-width:1080px) { #nav { display:flex; } #burger { display:none; } }
+@media (prefers-reduced-motion:reduce) { * { transition:none !important; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="/">TTC Health</a>
+    <nav id="nav" aria-label="Main"></nav>
+    <button id="burger" aria-expanded="false" aria-controls="drawer">Menu</button>
+  </div>
+</header>
+<aside id="drawer" aria-label="Mobile menu"><button id="close">Close</button></aside>
+
+<section class="hero">
+  <div class="wrap">
+    <h1>Feedback &amp; patient experience</h1>
+    <p>Tell us what went well and what we should do better.</p>
+    <p class="urgent"><strong>Do not use this form for urgent medical concerns.</strong> Go to the clinic desk in Namugongo or call the <a href="/contact">emergency hotline</a>.</p>
+  </div>
+</section>
+
+<main class="wrap">
+  <div class="tabs" role="tablist" aria-label="Who is giving feedback"></div>
+  <form id="form" role="tabpanel" novalidate>
+    <div id="fields"></div>
+    <p id="error" role="alert"></p>
+    <button class="submit">Send feedback</button>
+  </form>
+  <div id="done" tabindex="-1" hidden>
+    <h2>Thank you, your feedback is complete</h2>
+    <p id="summary"></p>
+    <p>Nothing has been sent or saved yet. The backend (for example Supabase) still needs to be connected.</p>
+    <button class="submit" id="again">Give more feedback</button>
+  </div>
+</main>
+
+<section class="giving">
+  <div class="wrap">
+    <h2>Support community health campaigns</h2>
+    <p>Partner with us on medical camps, screenings and outreach.</p>
+    <a href="/giving/partner">Partner with us</a>
+  </div>
+</section>
+<footer>
+  <div class="wrap">
+    <p><strong>TTC Health</strong>, The Total Care Clinic, Namugongo, Uganda</p>
+    <a href="/contact">Contact</a><a href="/legal/privacy">Privacy</a><a href="/legal/privacy">Terms</a><a href="/feedback">Share Feedback</a>
+  </div>
+</footer>
+
+<script>
+// Each menu: title, two link columns, promo image name
+const menus = [
+  ['Patient Care', [['Reception & billing','/services/reception-billing'], ['Consultation','/services/consultation'], ['Pharmacy','/services/pharmacy'], ['Laboratory','/services/laboratory']], [['Ultrasound & imaging','/services/ultrasound-imaging'], ['Injection room','/services/injection-room'], ['General ward','/services/ward'], ['Emergency ward','/services/emergency']], 'clinic-reception'],
+  ['Health Library', [['A–Z conditions','/health-library/a-z'], ['Symptom guide','/health-library/symptoms']], [['Articles','/education/articles'], ['Videos','/education/videos']], 'health-library'],
+  ['Appointments', [['Book an appointment','/appointments/book'], ['Your visit','/appointments/patient-pathway']], [['Test & scan preparation','/appointments/prep-guides'], ['Hours & directions','/contact']], 'appointments'],
+  ['About TTC', [['The Total Care Clinic','/about/clinic'], ['School of Health Business','/about/school-of-health']], [['Health Business Developers','/about/business-developers'], ['Digi-Health','/about/digi-health']], 'ttc-team'],
+  ['Affiliate & Invest', [['Affiliate with TTC','/partnerships/affiliate']], [['Invest in healthcare','/partnerships/invest']], 'partnerships'],
+  ['Giving', [['Partner with us','/giving/partner'], ['Campaigns','/giving/campaigns']], [['Questions','/giving/faq'], ['Contact us to give','/giving/contact']], 'community-outreach']
+];
+
+const nav = document.getElementById('nav');
+const drawer = document.getElementById('drawer');
+const burger = document.getElementById('burger');
+const links = list => list.map(([text, url]) => `<a href="${url}">${text}</a>`).join('');
+
+menus.forEach(([title, first, second, image]) => {
+  nav.insertAdjacentHTML('beforeend', `<button class="top" aria-expanded="false">${title}</button>
+    <div class="mega"><div class="wrap cols"><div>${links(first)}</div><div>${links(second)}</div>
+    <div class="promo"><img src="/assets/images/${image}.webp" alt=""><a href="${first[0][1]}">${first[0][0]}</a></div></div></div>`);
+  drawer.insertAdjacentHTML('beforeend', `<details><summary>${title}</summary>${links(first.concat(second))}</details>`);
+});
+
+function closeMenus(except) {
+  nav.querySelectorAll('.top').forEach(button => {
+    if (button === except) return;
+    button.setAttribute('aria-expanded', 'false');
+    button.nextElementSibling.classList.remove('open');
+  });
+}
+nav.querySelectorAll('.top').forEach(button => button.onclick = () => {
+  closeMenus(button);
+  const open = button.nextElementSibling.classList.toggle('open');
+  button.setAttribute('aria-expanded', open);
+});
+function setDrawer(open) {
+  drawer.classList.toggle('open', open);
+  burger.setAttribute('aria-expanded', open);
+  document.body.style.overflow = open ? 'hidden' : '';
+}
+burger.onclick = () => setDrawer(true);
+document.getElementById('close').onclick = () => setDrawer(false);
+document.addEventListener('click', event => {
+  if (!event.target.closest('header')) closeMenus();
+  if (drawer.classList.contains('open') && !event.target.closest('#drawer, #burger')) setDrawer(false);
+});
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape') { closeMenus(); setDrawer(false); }
+});
+
+// Form building blocks
+const select = (label, options) => `<label>${label}<select name="${label}" required><option value="">Choose one</option>${options.map(o => `<option>${o}</option>`).join('')}</select></label>`;
+const rating = `<fieldset><legend>Your rating</legend><div class="stars">${[5,4,3,2,1].map(n => `<input type="radio" name="Rating" id="star${n}" value="${n}" aria-label="${n} of 5" required><label for="star${n}" title="${n} of 5"><span aria-hidden="true">★</span><span hidden>${n} of 5</span></label>`).join('')}</div></fieldset>`;
+const message = label => `<label>${label}<textarea name="Message" rows="5" required></textarea></label>`;
+const contact = `<label>Name (optional)<input name="Name" autocomplete="name"></label><label>Phone or email (optional)<input name="Contact"></label>`;
+
+const groups = {
+  'Patients & Visitors': rating
+    + select('Department', ['Reception & Cashier','Consultation','Pharmacy','Lab','Ultrasound & Imaging','Injection Room','General Ward','Emergency Ward'])
+    + select('Type of feedback', ['Compliment','Suggestion','Complaint'])
+    + message('Your message')
+    + `<label class="check"><input type="checkbox" id="anonymous" name="Anonymous">Submit anonymously</label>
+       <fieldset id="person">${contact}<label class="check"><input type="checkbox" id="follow">I would like a follow-up</label></fieldset>`,
+  'Students': select('Course or workshop', ['Bookkeeping & Analysis','Marketing & Branding','Operations','Human Resources','Sales']) + rating + message('Comments') + contact,
+  'Business Clients': select('Service area', ['HR Management','Financial Management','Marketing & Branding','Sales Development','Patient Experience','Operations Management','Business Intelligence']) + rating + message('Comments') + contact,
+  'Digi-Health Users': select('Product', ['Manager.TTC','Other TTC digital product']) + select('Feedback type', ['Bug','Feature Request','General']) + message('Comments (do not include patient details)') + contact,
+  'Partners & NGOs': select('Feedback about', ['Community health campaign','Partnership']) + `<label>Campaign or organisation name (optional)<input name="Organisation"></label>` + message('Your feedback') + contact
+};
+
+const tabs = document.querySelector('.tabs');
+const form = document.getElementById('form');
+const fields = document.getElementById('fields');
+const done = document.getElementById('done');
+const error = document.getElementById('error');
+let current;
+
+function show(name) {
+  current = name;
+  fields.innerHTML = `<fieldset>${groups[name]}</fieldset>`;
+  error.textContent = '';
+  form.hidden = false;
+  done.hidden = true;
+  [...tabs.children].forEach(tab => tab.setAttribute('aria-selected', tab.textContent === name));
+}
+Object.keys(groups).forEach(name => {
+  const tab = document.createElement('button');
+  tab.type = 'button';
+  tab.role = 'tab';
+  tab.textContent = name;
+  tab.onclick = () => show(name);
+  tabs.append(tab);
+});
+
+// Anonymous hides and disables contact fields; follow-up makes them required
+form.addEventListener('change', () => {
+  const anonymous = document.getElementById('anonymous');
+  if (!anonymous) return;
+  const person = document.getElementById('person');
+  person.hidden = person.disabled = anonymous.checked;
+  const follow = document.getElementById('follow').checked;
+  form.elements.Name.required = follow;
+  form.elements.Contact.required = follow;
+});
+
+form.onsubmit = event => {
+  event.preventDefault();
+  form.querySelectorAll('select, input, textarea').forEach(el => {
+    if (el.type !== 'radio' && el.type !== 'checkbox') el.value = el.value.trim() && el.value;
+    el.classList.toggle('invalid', !el.matches(':disabled') && !el.checkValidity());
+  });
+  if (!form.checkValidity()) {
+    error.textContent = 'Complete the rating and required fields. A follow-up needs your name and phone or email.';
+    form.querySelector(':invalid:not(fieldset)').focus();
+    return;
+  }
+  // Connect Supabase here: Object.fromEntries(new FormData(form))
+  const anonymous = document.getElementById('anonymous')?.checked;
+  document.getElementById('summary').textContent = `Group: ${current}${anonymous ? ' (anonymous)' : ''}.`;
+  form.hidden = true;
+  done.hidden = false;
+  done.focus();
+};
+document.getElementById('again').onclick = () => show(current);
+show('Patients & Visitors');
+
+</script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

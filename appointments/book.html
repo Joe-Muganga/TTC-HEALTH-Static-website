@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Request an Appointment | TTC Health</title>
+<style>
+  :root { --blue:#0057b8; --navy:#062a5e; --ink:#14141f; --night:#0d0b33; --sky:#e3f1ff; --line:#c9d8ea; --serif:Georgia,"Times New Roman",serif; --sans:"Segoe UI",system-ui,sans-serif; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html { scroll-behavior:smooth; }
+  body { font:16px/1.6 var(--sans); color:var(--ink); }
+  a { color:var(--blue); }
+  button, input, select, textarea { font:inherit; }
+  :focus-visible { outline:3px solid #f5a300; outline-offset:2px; }
+  h1, h2, h3 { font-family:var(--serif); line-height:1.25; }
+  h1 { font-size:clamp(1.9rem,4.5vw,2.6rem); }
+  h2 { font-size:1.6rem; margin-bottom:16px; }
+  .wrap { max-width:1100px; margin:auto; padding:0 20px; }
+  .narrow { max-width:760px; }
+  section { padding:48px 0; }
+
+  header { position:sticky; top:0; z-index:20; background:#fff; border-bottom:1px solid var(--line); }
+  .bar { display:flex; align-items:center; justify-content:space-between; height:66px; }
+  .logo { font:700 1.35rem var(--serif); text-decoration:none; color:var(--navy); }
+  nav { display:flex; }
+  .nav-btn { background:none; border:0; border-bottom:3px solid transparent; padding:20px 10px; cursor:pointer; }
+  .nav-btn[aria-expanded="true"] { border-color:var(--blue); color:var(--blue); }
+  .mega { position:absolute; left:0; right:0; top:100%; background:#fff; box-shadow:0 16px 30px #062a5e26; opacity:0; visibility:hidden; transform:translateY(-8px); transition:.25s; }
+  .mega.open { opacity:1; visibility:visible; transform:none; }
+  .mega .wrap { display:grid; grid-template-columns:1fr 1fr 1fr; gap:32px; padding-top:28px; padding-bottom:28px; }
+  .mega a { display:block; padding:6px 0; text-decoration:none; }
+  .promo { background:var(--sky); }
+  .promo img { width:100%; height:130px; object-fit:cover; display:block; }
+  .mega .promo a { padding:12px; font-weight:600; }
+  .burger { display:none; background:none; border:0; font-size:1.6rem; cursor:pointer; }
+  .drawer { position:fixed; inset:0 0 0 auto; width:min(340px,90vw); background:#fff; z-index:40; padding:16px 20px; overflow-y:auto; transform:translateX(100%); visibility:hidden; transition:.3s; }
+  .drawer.open { transform:none; visibility:visible; }
+  .drawer a { display:block; padding:7px 0 7px 12px; text-decoration:none; }
+  .shade { position:fixed; inset:0; background:#0008; z-index:30; display:none; }
+  .shade.open { display:block; }
+
+  .acc-btn { display:flex; justify-content:space-between; align-items:center; gap:16px; width:100%; text-align:left; background:none; border:0; border-top:1px solid var(--line); padding:18px 0; color:inherit; cursor:pointer; }
+  .acc-btn::after { content:"›"; font-size:1.7rem; transition:transform .25s; }
+  .acc-btn[aria-expanded="true"]::after { transform:rotate(90deg); }
+  .acc-btn strong { display:block; font-size:1.15rem; font-weight:500; }
+  .acc-btn small { display:block; font-size:.95rem; opacity:.8; }
+  .panel { display:grid; grid-template-rows:0fr; visibility:hidden; transition:.35s; }
+  .panel > div { overflow:hidden; }
+  .panel.open { grid-template-rows:1fr; visibility:visible; }
+  .content { padding:4px 8px 22px; }
+
+  .hero { background:var(--sky); }
+  .hero .acc-btn strong { color:var(--blue); }
+  form { display:grid; gap:12px; background:#fff; padding:20px; }
+  label { display:grid; gap:4px; font-size:.9rem; font-weight:600; }
+  input, select, textarea { width:100%; padding:10px; border:1px solid #7d8ca3; border-radius:4px; font-weight:400; }
+  .check { display:flex; gap:8px; font-weight:400; }
+  .check input { width:auto; }
+  .btn { background:var(--blue); color:#fff; border:0; border-radius:30px; padding:12px 26px; cursor:pointer; justify-self:start; text-decoration:none; display:inline-block; }
+  .done { background:#e4f6e8; border-left:4px solid #17813a; padding:12px; }
+  .alert { border-left:4px solid #b3261e; background:#fff; padding:14px 16px; margin:24px 0 16px; }
+
+  .blue { background:linear-gradient(120deg,var(--blue),#000f6e); color:#fff; }
+  .blue .cols { display:grid; grid-template-columns:1fr 1.3fr; gap:32px; align-items:center; }
+  .blue a { color:#fff; }
+  .give { background:var(--night); color:#fff; }
+  .give .wrap { display:flex; flex-wrap:wrap; gap:20px; justify-content:space-between; align-items:center; }
+  footer { background:var(--navy); color:#fff; padding:40px 0 24px; }
+  .foot { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:28px; }
+  footer a { display:block; color:#fff; text-decoration:none; padding:4px 0; font-size:.9rem; }
+  footer h3 { font-size:1.05rem; margin-bottom:8px; }
+  .legal { border-top:1px solid #fff4; margin-top:28px; padding-top:16px; font-size:.85rem; }
+  .toast { position:fixed; bottom:20px; left:20px; right:20px; max-width:420px; margin:auto; background:var(--ink); color:#fff; padding:12px 16px; border-radius:6px; z-index:50; opacity:0; pointer-events:none; transition:.3s; }
+  .toast.show { opacity:1; }
+
+  @media (max-width:1040px) { nav { display:none; } .burger { display:block; } .mega { display:none; } }
+  @media (max-width:700px) { .blue .cols { grid-template-columns:1fr; } }
+  @media (prefers-reduced-motion:reduce) { * { transition:none !important; scroll-behavior:auto !important; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="/">TTC Health</a>
+    <nav id="nav" aria-label="Main"></nav>
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false">☰</button>
+  </div>
+  <div id="megas"></div>
+</header>
+<div class="shade" id="shade"></div>
+<aside class="drawer" id="drawer" aria-label="Mobile menu">
+  <button class="burger" id="close" aria-label="Close menu" style="display:block;margin-left:auto">×</button>
+  <div id="drawerLinks"></div>
+</aside>
+
+<main>
+  <section class="hero">
+    <div class="wrap narrow">
+      <h1>Start your appointment request here.</h1>
+      <p style="margin:12px 0 24px">Choose the option that fits you. We will contact you to confirm a time.</p>
+      <div id="paths"></div>
+      <div class="alert">
+        <strong>Medical emergency?</strong> Do not use this form. Go to the
+        <a href="/services/emergency">Emergency Ward</a> at The Total Care Clinic, Namugongo, immediately, or call
+        <a href="tel:+256700000000">+256 700 000 000</a>.
+      </div>
+      <a href="/legal/privacy">Read our privacy policy</a>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap narrow">
+      <h2>Still want to schedule by phone?</h2>
+      <div id="phones"></div>
+    </div>
+  </section>
+
+  <section class="blue">
+    <div class="wrap cols">
+      <h2>Questions about appointments?</h2>
+      <div id="faqs"></div>
+    </div>
+  </section>
+
+  <section class="give">
+    <div class="wrap">
+      <div>
+        <h2>Support community health</h2>
+        <p>Partner with us on medical camps, screenings and outreach.</p>
+      </div>
+      <a class="btn" href="/giving/partner">Give or partner with us</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot" id="foot"></div>
+    <div class="legal">
+      <a href="/legal/privacy">Patient Privacy &amp; Terms</a>
+      <a href="/contact">Contact &amp; Emergency Hotline</a>
+      © 2026 TTC Health
+    </div>
+  </div>
+</footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+  // Set to false once the other pages exist, so links navigate normally.
+  const DEMO = true;
+  const $ = (s) => document.querySelector(s);
+  const links = (list) => list.map(([text, url]) => `<a href="${url}">${text}</a>`).join('');
+
+  // [menu name, column 1 title, links, column 2 title, links, promo image, promo link]
+  const MENU = [
+    ['Patient Care', 'Outpatient', [['All services','/services'],['Reception & Cashier','/services/reception-billing'],['Consultation','/services/consultation'],['Pharmacy','/services/pharmacy'],['Injection Room','/services/injection-room']],
+      'Diagnostics & inpatient', [['Laboratory','/services/laboratory'],['Ultrasound & Imaging','/services/ultrasound-imaging'],['General Ward','/services/ward'],['Emergency Ward','/services/emergency']], 'clinic-reception', ['Visit The Total Care Clinic','/about/clinic']],
+    ['Health Library', 'Find information', [['Health library','/health-library'],['A–Z Index','/health-library/a-z']], 'Guides', [['Symptom Guide','/health-library/symptoms']], 'health-library', ['Browse conditions A–Z','/health-library/a-z']],
+    ['Appointments', 'Book', [['Request an appointment','/appointments/book'],['What to expect','/appointments/patient-pathway']], 'Prepare', [['Lab & scan preparation','/appointments/prep-guides'],['Hours & directions','/contact']], 'patient-consultation', ['Plan your visit','/appointments/patient-pathway']],
+    ['Education', 'Read', [['Articles & health tips','/education/articles']], 'Watch', [['Video library','/education/videos']], 'health-education', ['Watch short videos','/education/videos']],
+    ['About TTC', 'Care and learning', [['The Total Care Clinic','/about/clinic'],['TTC School of Health Business','/about/school-of-health']], 'Business and technology', [['TTC Health Business Developers','/about/business-developers'],['Digi-Health','/about/digi-health'],['Manager.TTC','/about/digi-health/manager-ttc']], 'ttc-team', ['About the TTC family','/about']],
+    ['Partnerships', 'Affiliate', [['Affiliate & Invest','/partnerships'],['Affiliate With TTC Health','/partnerships/affiliate']], 'Invest', [['Invest in Healthcare','/partnerships/invest']], 'clinic-partnership', ['Open a TTC clinic','/partnerships/affiliate']],
+    ['Giving', 'Get involved', [['Community outreach','/giving'],['Give or partner','/giving/partner'],['Health campaigns','/giving/campaigns']], 'Help', [['Giving FAQs','/giving/faq'],['Contact us to give','/giving/contact']], 'community-outreach', ['See our campaigns','/giving/campaigns']]
+  ];
+
+  $('#nav').innerHTML = MENU.map((m, i) => `<button class="nav-btn" data-menu="${i}" aria-expanded="false">${m[0]}</button>`).join('');
+  $('#megas').innerHTML = MENU.map((m) => `
+    <div class="mega"><div class="wrap">
+      <div><h3>${m[1]}</h3>${links(m[2])}</div>
+      <div><h3>${m[3]}</h3>${links(m[4])}</div>
+      <div class="promo"><img src="/assets/images/${m[5]}.webp" alt="">${links([m[6]])}</div>
+    </div></div>`).join('');
+
+  // One accordion builder for the drawer, pathways, phone numbers and FAQs.
+  let uid = 0;
+  function accordion(target, items) {
+    $(target).innerHTML = items.map(([title, sub, body]) => {
+      const id = 'panel' + uid++;
+      return `<button class="acc-btn" aria-expanded="false" aria-controls="${id}">
+          <span><strong>${title}</strong><small>${sub}</small></span>
+        </button>
+        <div class="panel" id="${id}"><div><div class="content">${body}</div></div></div>`;
+    }).join('');
+  }
+
+  accordion('#drawerLinks', MENU.map((m) => [m[0], '', links([...m[2], ...m[4]])]));
+
+  const field = (label, type = 'text', required = 'required') =>
+    `<label>${label}<input type="${type}" name="${label}" ${required}></label>`;
+  const SERVICES = ['Consultation','Laboratory','Ultrasound & Imaging','Injection & Treatment','Other'];
+
+  const bookingForm = (extra) => `
+    <form>
+      ${extra}
+      ${field('Phone number', 'tel')}
+      ${field('Email (optional)', 'email', '')}
+      <label>Service needed<select name="service" required>
+        <option value="">Choose a service</option>
+        ${SERVICES.map((s) => `<option>${s}</option>`).join('')}
+      </select></label>
+      ${field('Preferred date', 'date')}
+      <label>Short note (optional)<textarea name="note" rows="3"></textarea></label>
+      <label class="check"><input type="checkbox" required> I agree to be contacted about this request.</label>
+      <button class="btn">Send request</button>
+    </form>`;
+
+  accordion('#paths', [
+    ['New patients', 'Provide your info and set a follow-up time.', bookingForm(field('Full name') + field('Date of birth', 'date'))],
+    ['Returning patients', 'Request using your patient info.', bookingForm(field('Full name') + field('Patient number'))],
+    ['Referring physicians', 'Get consults and refer your patients.', bookingForm(field('Your name') + field('Facility name') + field('Patient name'))]
+  ]);
+
+  // Replace the placeholder numbers and hours below.
+  const phone = (number, text) => `<p>${text}<br><a href="tel:+256${number.replace(/ /g, '')}">+256 ${number}</a><br>Hours: [add days and times]</p>`;
+  accordion('#phones', [
+    ['Local & walk-in patients, Namugongo', '', phone('700 000 001', 'Call reception, or walk in at the clinic.')],
+    ['Corporate, NGO & partner referrals', '', phone('700 000 002', 'Arrange staff, member or campaign referrals.')],
+    ['International patients', '', phone('700 000 003', 'Contact us before you travel so we can confirm the service you need.')]
+  ]);
+
+  accordion('#faqs', [
+    ['Appointment FAQs', 'Booking, changing and cancelling', '<p><b>Is my time confirmed once I send the form?</b><br>No. Wait for our team to confirm it.</p><p><b>How do I change or cancel?</b><br>Call reception.</p>'],
+    ['Insurance & billing', 'Paying for your visit', '<p>Ask us which insurers and payment methods we accept before your visit.</p><a href="/services/reception-billing">Reception and billing</a>'],
+    ['What to expect', 'Patient and visitor guide', '<p>Bring your ID, any previous results and a list of your medicines.</p><a href="/appointments/patient-pathway">See the patient pathway</a>']
+  ]);
+
+  $('#foot').innerHTML = [
+    ['TTC family', [['The Total Care Clinic','/about/clinic'],['TTC School of Health Business','/about/school-of-health'],['TTC Health Business Developers','/about/business-developers'],['Digi-Health','/about/digi-health']]],
+    ['Patients', [['Services','/services'],['Request an appointment','/appointments/book'],['Health library','/health-library'],['Education','/education/articles']]],
+    ['Affiliate & Invest', [['Affiliate With TTC Health','/partnerships/affiliate'],['Invest in Healthcare','/partnerships/invest']]],
+    ['Giving & Community Outreach', [['Give or partner','/giving/partner'],['Campaigns','/giving/campaigns'],['FAQs','/giving/faq'],['Contact us','/giving/contact']]]
+  ].map(([title, list]) => `<div><h3>${title}</h3>${links(list)}</div>`).join('');
+
+  // Menus
+  const megas = document.querySelectorAll('.mega');
+  const navButtons = document.querySelectorAll('.nav-btn');
+  function openMega(index) {
+    megas.forEach((m, i) => m.classList.toggle('open', i === index));
+    navButtons.forEach((b, i) => b.setAttribute('aria-expanded', i === index));
+  }
+  function setDrawer(open) {
+    $('#drawer').classList.toggle('open', open);
+    $('#shade').classList.toggle('open', open);
+    $('#burger').setAttribute('aria-expanded', open);
+  }
+  $('#burger').onclick = () => setDrawer(true);
+  $('#close').onclick = $('#shade').onclick = () => setDrawer(false);
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') { openMega(-1); setDrawer(false); }
+  });
+
+  let timer;
+  function toast(message) {
+    $('#toast').textContent = message;
+    $('#toast').classList.add('show');
+    clearTimeout(timer);
+    timer = setTimeout(() => $('#toast').classList.remove('show'), 2500);
+  }
+
+  document.addEventListener('click', (e) => {
+    const nav = e.target.closest('.nav-btn');
+    const acc = e.target.closest('.acc-btn');
+    const link = e.target.closest('a');
+    if (nav) openMega(nav.getAttribute('aria-expanded') === 'true' ? -1 : Number(nav.dataset.menu));
+    else if (!e.target.closest('.mega')) openMega(-1);
+    if (acc) {
+      const open = acc.getAttribute('aria-expanded') !== 'true';
+      acc.setAttribute('aria-expanded', open);
+      document.getElementById(acc.getAttribute('aria-controls')).classList.toggle('open', open);
+    }
+    if (DEMO && link && link.getAttribute('href').startsWith('/')) {
+      e.preventDefault();
+      openMega(-1);
+      setDrawer(false);
+      toast('Demo: this link goes to ' + link.getAttribute('href'));
+    }
+  });
+
+  // Demo only: nothing is sent or stored.
+  document.addEventListener('submit', (e) => {
+    e.preventDefault();
+    e.target.querySelector('.done')?.remove();
+    e.target.insertAdjacentHTML('beforeend', '<p class="done" role="status">Demo confirmation: your request was not sent. On the live site, our team will contact you to confirm a time.</p>');
+    e.target.reset();
+  });
+</script>
+<script type="module" src="../js/main.js"></script>
+</body>
+</html>

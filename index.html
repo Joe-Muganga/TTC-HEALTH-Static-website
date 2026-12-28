@@ -1,0 +1,1141 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>TTC Health | The Total Care Clinic, Namugongo</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --ink: #111a1d;
+        --teal: #056c7e;
+        --cyan: #0bc0df;
+        --green: #7ed957;
+        --mist: #eef7f8;
+        --line: #d5e3e6;
+        --deep: #06343f;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        font:
+          400 17px/1.55 Figtree,
+          system-ui,
+          sans-serif;
+        color: var(--ink);
+        background: #fff;
+      }
+      h1,
+      h2,
+      h3 {
+        font-family: Newsreader, Georgia, serif;
+        font-weight: 500;
+        line-height: 1.15;
+      }
+      h2 {
+        font-size: clamp(1.8rem, 3vw, 2.5rem);
+        margin-bottom: 14px;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      button,
+      input {
+        font: inherit;
+        color: inherit;
+      }
+      button {
+        cursor: pointer;
+        background: none;
+        border: 0;
+      }
+      img {
+        display: block;
+        max-width: 100%;
+      }
+      :focus-visible {
+        outline: 3px solid var(--cyan);
+        outline-offset: 2px;
+      }
+      .wrap {
+        width: min(1180px, 100% - 36px);
+        margin: auto;
+      }
+      .btn {
+        display: inline-block;
+        border: 1.5px solid var(--teal);
+        color: var(--teal);
+        border-radius: 99px;
+        padding: 10px 24px;
+        font-weight: 500;
+        transition: 0.2s;
+      }
+      .btn:hover {
+        background: var(--teal);
+        color: #fff;
+      }
+      .media {
+        background: linear-gradient(150deg, #9fdbe6, #0d5564);
+        overflow: hidden;
+      }
+      .media img,
+      .media video {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 30;
+        background: #fff;
+        border-bottom: 1px solid var(--line);
+      }
+      .bar {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        align-items: center;
+        column-gap: 18px;
+        min-height: 84px;
+        width: min(1320px, 100% - 36px);
+      }
+      .logo {
+        grid-row: span 2;
+      }
+      .logo {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        white-space: nowrap;
+      }
+      .logo img {
+        height: 52px;
+      }
+      nav {
+        display: flex;
+        justify-content: space-between;
+      }
+      .top {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        padding: 12px 6px 8px;
+        font-size: 14.5px;
+        line-height: 1.3;
+        text-align: left;
+        max-width: 145px;
+        border-bottom: 3px solid transparent;
+      }
+      .top::after {
+        content: "";
+        width: 7px;
+        height: 7px;
+        border: solid;
+        border-width: 0 2px 2px 0;
+        transform: rotate(45deg) translateY(-2px);
+        transition: 0.2s;
+      }
+      .top[aria-expanded="true"] {
+        color: var(--teal);
+        border-color: var(--teal);
+      }
+      .top[aria-expanded="true"]::after {
+        transform: rotate(225deg);
+      }
+      .tools {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        justify-content: flex-end;
+        padding: 4px 0 10px;
+        font-size: 15px;
+        white-space: nowrap;
+      }
+      .mega {
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 100%;
+        background: #fff;
+        box-shadow: 0 18px 30px #06343f26;
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(-10px);
+        transition: 0.25s;
+      }
+      .mega.open {
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+      }
+      .mega .wrap {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1.05fr;
+        gap: 36px;
+        padding: 42px 0;
+        max-height: 75vh;
+        overflow: auto;
+      }
+      .mega ul {
+        list-style: none;
+      }
+      .mega li a {
+        display: block;
+        padding: 12px 0;
+        font-size: 18px;
+      }
+      .mega li a:hover {
+        color: var(--teal);
+        text-decoration: underline;
+      }
+      .promo {
+        position: relative;
+        height: 300px;
+        border-radius: 16px;
+      }
+      .promo span,
+      .card span {
+        position: absolute;
+        inset: auto 0 0;
+        padding: 60px 24px 20px;
+        color: #fff;
+        background: linear-gradient(transparent, #000c);
+        font:
+          500 1.45rem Newsreader,
+          serif;
+      }
+      #burger {
+        display: none;
+        font-size: 28px;
+      }
+      .drawer {
+        position: fixed;
+        inset: 0 0 0 auto;
+        width: min(360px, 90%);
+        background: #fff;
+        z-index: 50;
+        overflow: auto;
+        padding: 18px 22px;
+        transform: translateX(105%);
+        visibility: hidden;
+        transition: 0.3s;
+      }
+      .drawer.open {
+        transform: none;
+        visibility: visible;
+      }
+      .shade {
+        position: fixed;
+        inset: 0;
+        background: #0008;
+        z-index: 40;
+        display: none;
+      }
+      .shade.open {
+        display: block;
+      }
+      .acc > button {
+        width: 100%;
+        text-align: left;
+        padding: 15px 0;
+        font-weight: 700;
+        display: flex;
+        justify-content: space-between;
+      }
+      .acc > button::after {
+        content: "+";
+      }
+      .acc.open > button::after {
+        content: "−";
+      }
+      .acc {
+        border-bottom: 1px solid var(--line);
+      }
+      .sub {
+        display: grid;
+        grid-template-rows: 0fr;
+        visibility: hidden;
+        transition: 0.3s;
+      }
+      .sub > div {
+        overflow: hidden;
+      }
+      .acc.open .sub {
+        grid-template-rows: 1fr;
+        visibility: visible;
+      }
+      .sub a {
+        display: block;
+        padding: 9px 12px;
+      }
+
+      .hero {
+        position: relative;
+        height: min(78vh, 640px);
+        min-height: 440px;
+        color: #fff;
+      }
+      .hero > .media {
+        position: absolute;
+        inset: 0;
+      }
+      .hero::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(transparent 20%, #000b);
+      }
+      .hero .wrap {
+        position: relative;
+        z-index: 2;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        padding-bottom: 34px;
+        gap: 18px;
+      }
+      .hero h1 {
+        font-size: clamp(2.6rem, 6vw, 5rem);
+      }
+      .search {
+        display: flex;
+        gap: 8px;
+        background: #fff;
+        color: var(--ink);
+        border: 1px solid var(--line);
+        border-radius: 99px;
+        padding: 5px;
+        max-width: 620px;
+      }
+      .search input {
+        flex: 1;
+        min-width: 0;
+        border: 0;
+        background: none;
+        padding: 8px 16px;
+      }
+      .search button {
+        background: var(--teal);
+        color: #fff;
+        border-radius: 99px;
+        padding: 8px 20px;
+      }
+      .row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+      .hero .btn {
+        color: #fff;
+        border-color: #fff;
+      }
+      .pause {
+        position: absolute;
+        z-index: 3;
+        top: 16px;
+        right: 16px;
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        background: #0008;
+        color: #fff;
+      }
+      section {
+        padding: 64px 0;
+      }
+      .quick {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        border-bottom: 1px solid var(--line);
+      }
+      .quick a,
+      .quick button {
+        padding: 22px 12px;
+        text-align: center;
+        font-weight: 700;
+      }
+      .quick a:hover,
+      .quick button:hover {
+        background: var(--mist);
+      }
+      .letters {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(48px, 1fr));
+        gap: 14px 8px;
+        margin: 24px 0;
+      }
+      .letters button {
+        width: 46px;
+        height: 46px;
+        border: 1px solid var(--teal);
+        border-radius: 50%;
+        color: var(--teal);
+        font-weight: 700;
+      }
+      .letters button:hover,
+      .letters .on {
+        background: var(--teal);
+        color: #fff;
+      }
+      .results {
+        margin-top: 14px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .results a {
+        background: var(--mist);
+        border-radius: 99px;
+        padding: 7px 16px;
+      }
+      .split {
+        display: grid;
+        grid-template-columns: 1fr 1.25fr;
+        gap: 56px;
+        align-items: center;
+      }
+      .split p {
+        margin-bottom: 20px;
+      }
+      .split .media {
+        height: 420px;
+        border-radius: 14px;
+      }
+      .split.flip .media {
+        order: -1;
+      }
+      .cards {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 22px;
+        margin-top: 28px;
+      }
+      .entity {
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        overflow: hidden;
+      }
+      .entity .card {
+        display: block;
+        height: 220px;
+        border-radius: 0;
+      }
+      .entity .body {
+        padding: 20px;
+      }
+      .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 14px;
+      }
+      .chips a {
+        background: var(--mist);
+        border-radius: 99px;
+        padding: 5px 13px;
+        font-size: 15px;
+      }
+      .chips a:hover {
+        background: var(--teal);
+        color: #fff;
+      }
+      .duo {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 22px;
+        margin-top: 28px;
+      }
+      .duo .media {
+        height: 260px;
+        border-radius: 12px;
+        margin-bottom: 18px;
+      }
+      .duo ul {
+        margin: 12px 0 20px 20px;
+      }
+      .boxes {
+        display: grid;
+        gap: 12px;
+        margin-top: 32px;
+      }
+      .boxes a {
+        display: flex;
+        justify-content: space-between;
+        border: 1px solid #ffffff55;
+        border-radius: 10px;
+        padding: 18px 22px;
+      }
+      .boxes a:hover {
+        background: #ffffff1a;
+      }
+      .card {
+        position: relative;
+        height: 340px;
+        border-radius: 12px;
+      }
+      .card img {
+        transition: transform 0.5s;
+      }
+      .card:hover img {
+        transform: scale(1.05);
+      }
+      .areas {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        column-gap: 48px;
+        margin-top: 20px;
+      }
+      .areas a {
+        display: flex;
+        justify-content: space-between;
+        padding: 17px 4px;
+        border-bottom: 1px solid var(--line);
+        color: var(--teal);
+      }
+      .areas a::after {
+        content: "›";
+      }
+      .areas a:hover {
+        background: var(--mist);
+      }
+      .give {
+        background: var(--deep);
+        color: #fff;
+      }
+      .give .btn {
+        background: var(--cyan);
+        border-color: var(--cyan);
+        color: var(--deep);
+        margin-top: 20px;
+        font-weight: 700;
+      }
+      footer {
+        background: var(--mist);
+        padding: 48px 0 24px;
+        font-size: 15px;
+      }
+      .cols {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 24px;
+      }
+      .cols h3 {
+        font-size: 1.15rem;
+        margin-bottom: 8px;
+      }
+      .cols a {
+        display: block;
+        padding: 5px 0;
+      }
+      .legal {
+        border-top: 1px solid var(--line);
+        margin-top: 30px;
+        padding-top: 18px;
+      }
+      dialog {
+        margin: auto;
+        border: 0;
+        border-radius: 14px;
+        padding: 28px;
+        width: min(440px, 92%);
+      }
+      dialog::backdrop {
+        background: #0009;
+      }
+      dialog p {
+        margin: 8px 0 20px;
+        overflow-wrap: anywhere;
+      }
+
+      @media (max-width: 1080px) {
+        nav,
+        .tools .wide {
+          display: none;
+        }
+        #burger {
+          display: block;
+        }
+        .bar {
+          display: flex;
+          justify-content: space-between;
+        }
+        .tools {
+          padding: 0;
+        }
+        .split {
+          grid-template-columns: 1fr;
+          gap: 28px;
+        }
+        .split.flip .media {
+          order: 0;
+        }
+        .cards,
+        .duo {
+          grid-template-columns: 1fr;
+        }
+        .cols {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+      @media (max-width: 600px) {
+        section {
+          padding: 44px 0;
+        }
+        .quick {
+          grid-template-columns: 1fr 1fr;
+        }
+        .areas,
+        .cols {
+          grid-template-columns: 1fr;
+        }
+        .split .media {
+          height: 300px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          transition: none !important;
+          scroll-behavior: auto !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="wrap bar">
+        <a class="logo" href="/"
+          ><img src="/assets/images/ttc-logo.webp" alt="" onerror="this.remove()" />TTC HEALTH</a
+        >
+        <nav id="nav" aria-label="Main"></nav>
+        <div class="tools">
+          <a class="wide" href="/appointments/book">Book appointment</a>
+          <button class="wide" data-portal>Patient Portal</button>
+          <button id="find">Search</button>
+          <button id="burger" aria-label="Open menu">☰</button>
+        </div>
+      </div>
+      <div id="megas"></div>
+    </header>
+    <div class="shade" id="shade"></div>
+    <aside class="drawer" id="drawer" aria-label="Mobile menu">
+      <button id="close">✕ Close</button>
+      <div id="mobile"></div>
+    </aside>
+
+    <main>
+      <div class="hero">
+        <div class="media">
+          <video
+            id="video"
+            src="/assets/videos/hero.webm"
+            poster="/assets/images/hero.webp"
+            autoplay
+            muted
+            loop
+            playsinline
+          ></video>
+        </div>
+        <button class="pause" id="pause" aria-label="Pause video">❚❚</button>
+        <div class="wrap">
+          <h1>Total care, close to home</h1>
+          <form class="search" data-search role="search">
+            <input id="heroq" aria-label="Search" placeholder="Search symptoms, conditions, or services" />
+            <button>Search</button>
+          </form>
+          <div class="row">
+            <a class="btn" href="/appointments/book">Book appointment</a
+            ><a class="btn" href="/services">Find a service</a>
+          </div>
+        </div>
+      </div>
+      <div class="quick wrap">
+        <a href="/appointments/book">Book appointment</a><a href="/services">Find a service</a>
+        <a href="/services/emergency">Emergency care</a><button data-portal>Patient Portal</button>
+      </div>
+
+      <section id="finder">
+        <div class="wrap">
+          <h2>Find diseases and conditions by first letter</h2>
+          <div class="letters" id="letters"></div>
+          <form class="search" data-search role="search">
+            <input
+              id="q"
+              aria-label="Search conditions and services"
+              placeholder="Search conditions or services"
+            />
+            <button>Search</button>
+          </form>
+          <div class="results" id="results" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <section>
+        <div class="wrap split">
+          <div>
+            <h2>Healing starts here</h2>
+            <p>
+              The right care begins with the right assessment. Our clinical officers, laboratory and
+              ultrasound services work together at one clinic, so you know what is wrong and what to do next.
+            </p>
+            <a class="btn" href="/about/clinic">About our clinic</a>
+          </div>
+          <div class="media">
+            <img
+              src="/assets/images/clinic-consultation.webp"
+              alt="Clinical officer consulting a patient"
+              onerror="this.remove()"
+            />
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div class="wrap split flip">
+          <div>
+            <h2>Know what to expect</h2>
+            <p>
+              From reception to consultation, tests and pharmacy, see each step of your visit and how to
+              prepare before you arrive.
+            </p>
+            <a class="btn" href="/appointments/patient-pathway">See your visit, step by step</a>
+          </div>
+          <div class="media">
+            <img
+              src="/assets/images/clinic-reception.webp"
+              alt="Clinic reception desk"
+              onerror="this.remove()"
+            />
+          </div>
+        </div>
+      </section>
+
+      <section id="family">
+        <div class="wrap">
+          <h2>The TTC family</h2>
+          <p>Patient care, training, business support and digital tools for healthcare.</p>
+          <div class="cards" id="cards"></div>
+        </div>
+      </section>
+
+      <section>
+        <div class="wrap">
+          <h2>Featured care areas</h2>
+          <div class="areas" id="areas"></div>
+        </div>
+      </section>
+
+      <section id="partnerships">
+        <div class="wrap">
+          <h2>Affiliate and invest</h2>
+          <p>Run a TTC Health clinic yourself, or fund one that we run for you.</p>
+          <div class="duo">
+            <div>
+              <div class="media">
+                <img
+                  src="/assets/images/open-a-clinic.webp"
+                  alt="Entrepreneur outside a new clinic"
+                  onerror="this.remove()"
+                />
+              </div>
+              <h3>Open a TTC Health clinic</h3>
+              <ul>
+                <li>Open in your own location</li>
+                <li>Use our branding, operational playbooks and systems</li>
+                <li>Get training support</li>
+              </ul>
+              <a class="btn" href="/partnerships/affiliate">Apply to affiliate</a>
+            </div>
+            <div>
+              <div class="media">
+                <img
+                  src="/assets/images/invest-facility.webp"
+                  alt="Managed health facility"
+                  onerror="this.remove()"
+                />
+              </div>
+              <h3>Invest in a managed facility</h3>
+              <ul>
+                <li>Fund and own a health facility</li>
+                <li>No day-to-day management</li>
+                <li>TTC Health handles setup, staffing and operations</li>
+              </ul>
+              <a class="btn" href="/partnerships/invest">Request an investor briefing</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="give">
+        <div class="wrap">
+          <h2>Take health care further with us</h2>
+          <p>
+            We work with organisations, companies and donors on NGO campaigns that bring medical camps,
+            screenings and outreach to communities.
+          </p>
+          <a class="btn" href="/giving/partner">Partner with us</a>
+          <div class="boxes">
+            <a href="/giving/campaigns">Community health campaigns <span>›</span></a>
+            <a href="/giving/faq">Frequently asked questions <span>›</span></a>
+            <a href="/giving/contact">Contact us to give or collaborate <span>›</span></a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap">
+        <div class="cols" id="foot"></div>
+        <div class="legal row">
+          <a href="/legal/privacy">Patient Privacy &amp; Terms</a
+          ><a href="/contact">Contact and Emergency Hotline</a
+          ><span>© 2026 TTC Health, Namugongo, Uganda</span>
+        </div>
+      </div>
+    </footer>
+    <dialog id="modal">
+      <h3 id="mt"></h3>
+      <p id="mp"></p>
+      <form method="dialog"><button class="btn">Close</button></form>
+    </dialog>
+
+    <script>
+      // Set to false once the real pages exist, so links navigate normally.
+      const DEMO = true;
+      const $ = (s) => document.querySelector(s);
+      const P = "/partnerships/",
+        G = "/giving/",
+        S = "/services/",
+        A = "/appointments/",
+        H = "/health-library/",
+        E = "/education/",
+        B = "/about/";
+
+      // [menu name, overview route, promo title, promo route, image, links]
+      const MENU = [
+        [
+          "Patient Care & Services",
+          "/services",
+          "Emergency care",
+          S + "emergency",
+          "emergency-care",
+          [
+            ["Reception & Billing", S + "reception-billing"],
+            ["Consultation", S + "consultation"],
+            ["Pharmacy", S + "pharmacy"],
+            ["Laboratory", S + "laboratory"],
+            ["Ultrasound & Imaging", S + "ultrasound-imaging"],
+            ["Injection Room", S + "injection-room"],
+            ["General Ward", S + "ward"],
+            ["Emergency Ward", S + "emergency"],
+          ],
+        ],
+        [
+          "Health Library",
+          "/health-library",
+          "Symptom guide",
+          H + "symptoms",
+          "symptom-guide",
+          [
+            ["A–Z Index", H + "a-z"],
+            ["Symptom Checker", H + "symptoms"],
+            ["Common Conditions", "/health-library#common-conditions"],
+            ["Maternal, Child & Family Health", "/health-library#family-health"],
+          ],
+        ],
+        [
+          "Appointments",
+          "/appointments",
+          "What to expect",
+          A + "patient-pathway",
+          "patient-pathway",
+          [
+            ["Book an Appointment", A + "book"],
+            ["What to Expect", A + "patient-pathway"],
+            ["Preparing for Tests or Scans", A + "prep-guides"],
+            ["Hours & Directions", "/contact"],
+          ],
+        ],
+        [
+          "Health Education",
+          "/education",
+          "Video library",
+          E + "videos",
+          "video-library",
+          [
+            ["Articles & Health Tips", E + "articles"],
+            ["Short Video Library", E + "videos"],
+          ],
+        ],
+        [
+          "About TTC",
+          "/about",
+          "Our clinic",
+          B + "clinic",
+          "total-care-clinic",
+          [
+            ["The Total Care Clinic", B + "clinic"],
+            ["School of Health", B + "school-of-health"],
+            ["Business Developers", B + "business-developers"],
+            ["Digi-Health", B + "digi-health"],
+            ["Manager.TTC", B + "digi-health/manager-ttc"],
+            ["Contact Us", "/contact"],
+          ],
+        ],
+        [
+          "Affiliate & Invest",
+          "/partnerships",
+          "Open a TTC clinic",
+          P + "affiliate",
+          "affiliate",
+          [
+            ["Affiliate With TTC Health", P + "affiliate"],
+            ["Invest in Healthcare", P + "invest"],
+            ["Affiliation Application", P + "affiliate#inquiry"],
+            ["Investor Briefing", P + "invest#inquiry"],
+          ],
+        ],
+        [
+          "Giving & Outreach",
+          "/giving",
+          "Community campaigns",
+          G + "campaigns",
+          "community-campaign",
+          [
+            ["Give to TTC / Partner With Us", G + "partner"],
+            ["Community Health Campaigns", G + "campaigns"],
+            ["Frequently Asked Questions", G + "faq"],
+            ["Contact Us to Give", G + "contact"],
+          ],
+        ],
+      ];
+      const link = ([n, u]) => `<li><a href="${u}">${n}</a></li>`;
+      const all = (m) => [["Overview", m[1]], ...m[5]];
+
+      $("#nav").innerHTML = MENU.map(
+        (m, i) =>
+          `<button class="top" aria-expanded="false" aria-controls="m${i}" data-i="${i}">${m[0]}</button>`,
+      ).join("");
+      $("#megas").innerHTML = MENU.map((m, i) => {
+        const l = all(m),
+          half = Math.ceil(l.length / 2);
+        return `<div class="mega" id="m${i}"><div class="wrap"><ul>${l.slice(0, half).map(link).join("")}</ul><ul>${l.slice(half).map(link).join("")}</ul>
+ <a class="promo media" href="${m[3]}"><img src="/assets/images/${m[4]}.webp" alt="" onerror="this.remove()"><span>${m[2]} ›</span></a></div></div>`;
+      }).join("");
+      $("#mobile").innerHTML = MENU.map(
+        (m) =>
+          `<div class="acc"><button aria-expanded="false">${m[0]}</button><div class="sub"><div>${all(m)
+            .map(([n, u]) => `<a href="${u}">${n}</a>`)
+            .join("")}</div></div></div>`,
+      ).join("");
+      $("#foot").innerHTML = MENU.map(
+        (m) => `<div><h3>${m[0]}</h3>${m[5].map(([n, u]) => `<a href="${u}">${n}</a>`).join("")}</div>`,
+      ).join("");
+      $("#areas").innerHTML = MENU[0][5].map(([n, u]) => `<a href="${u}">${n}</a>`).join("");
+
+      // The TTC family: [name, route, image, summary, links]
+      const sub = (base, names) =>
+        names.map((n) => [n, base + "#" + n.toLowerCase().replace(/[^a-z0-9]+/g, "-")]);
+      const FAMILY = [
+        [
+          "The Total Care Clinic",
+          B + "clinic",
+          "total-care-clinic",
+          "Consultation, diagnostics, pharmacy and inpatient care in Namugongo.",
+          MENU[0][5],
+        ],
+        [
+          "TTC School of Health Business",
+          B + "school-of-health",
+          "school-of-health",
+          "Business courses for people who run health services.",
+          sub(B + "school-of-health", [
+            "Bookkeeping & Analysis",
+            "Marketing & Branding",
+            "Operations",
+            "Human Resources",
+            "Sales",
+            "Workshops",
+            "Online Courses",
+            "Podcasts",
+            "Student Login",
+          ]),
+        ],
+        [
+          "TTC Health Business Developers",
+          B + "business-developers",
+          "business-developers",
+          "Advice and hands-on implementation for healthcare facilities.",
+          sub(B + "business-developers", [
+            "HR Management",
+            "Financial Management",
+            "Marketing & Branding",
+            "Sales Development",
+            "Patient Experience",
+            "Operations Management",
+            "Business Intelligence",
+          ]),
+        ],
+        [
+          "Digi-Health",
+          B + "digi-health",
+          "digi-health",
+          "Digital products that help healthcare facilities scale. Manager.TTC tracks patients, departments, staff performance, daily income and expenses, inventory and reports.",
+          [["Explore Manager.TTC", B + "digi-health/manager-ttc"]],
+        ],
+      ];
+      $("#cards").innerHTML = FAMILY.map(
+        ([n, u, img, text, links]) => `<article class="entity">
+ <a class="card media" href="${u}"><img src="/assets/images/${img}.webp" alt="" onerror="this.remove()"><span>${n} ›</span></a>
+ <div class="body"><p>${text}</p><div class="chips">${links.map(([l, h]) => `<a href="${h}">${l}</a>`).join("")}</div></div>
+</article>`,
+      ).join("");
+
+      // Mega menu: hover on mouse, click or keyboard everywhere
+      let open = -1,
+        timer,
+        openedAt = 0;
+      function show(i) {
+        clearTimeout(timer);
+        if (i !== open) openedAt = Date.now();
+        open = i;
+        document.querySelectorAll(".mega").forEach((el, n) => el.classList.toggle("open", n === i));
+        document.querySelectorAll(".top").forEach((el, n) => el.setAttribute("aria-expanded", n === i));
+      }
+      const later = () => (timer = setTimeout(() => show(-1), 200));
+      document.querySelectorAll(".top").forEach((b) => {
+        const i = +b.dataset.i;
+        b.onpointerenter = (e) => e.pointerType === "mouse" && show(i);
+        b.onpointerleave = (e) => e.pointerType === "mouse" && later();
+        b.onclick = () => show(open === i && Date.now() - openedAt > 400 ? -1 : i);
+        b.onkeydown = (e) => {
+          if (e.key === "ArrowDown") {
+            e.preventDefault();
+            show(i);
+            setTimeout(() => $("#m" + i + " a").focus(), 260);
+          }
+        };
+      });
+      $("#megas").onpointerenter = () => clearTimeout(timer);
+      $("#megas").onpointerleave = (e) => e.pointerType === "mouse" && later();
+
+      // Drawer and accordions
+      function drawer(on) {
+        $("#drawer").classList.toggle("open", on);
+        $("#shade").classList.toggle("open", on);
+        document.body.style.overflow = on ? "hidden" : "";
+      }
+      $("#burger").onclick = () => {
+        drawer(true);
+        setTimeout(() => $("#close").focus(), 310);
+      };
+      $("#close").onclick = $("#shade").onclick = () => drawer(false);
+      document
+        .querySelectorAll(".acc>button")
+        .forEach(
+          (b) => (b.onclick = () => b.setAttribute("aria-expanded", b.parentNode.classList.toggle("open"))),
+        );
+      addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          show(-1);
+          drawer(false);
+        }
+      });
+
+      // A–Z finder and search (starter list: have a clinician review before launch)
+      const CONDITIONS =
+        "Anaemia,Asthma,Brucellosis,Cholera,Cough,Diabetes,Diarrhoea,Eczema,Fever,Fungal infections,Gastritis,Hepatitis B,HIV,Hypertension,Influenza,Jaundice,Kidney stones,Lower back pain,Malaria,Malnutrition,Measles,Nosebleed,Obesity,Otitis media,Pneumonia,Pregnancy care,Quinsy,Rabies,Ringworm,Sickle cell disease,Stroke,Tuberculosis,Typhoid,Ulcers,Urinary tract infection,Vaginal candidiasis,Worm infestation,Xerosis,Yellow fever,Zika virus".split(
+          ",",
+        );
+      const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+      const items = [
+        ...CONDITIONS.map((n) => [n, H + "a-z#" + slug(n)]),
+        ...MENU.flatMap((m) => m[5]),
+        ...FAMILY.slice(1, 3).flatMap((f) => f[4].map(([n, u]) => [n + " (" + f[0] + ")", u])),
+      ];
+      function render(list) {
+        $("#results").innerHTML = list.length
+          ? list.map(([n, u]) => `<a href="${u}">${n}</a>`).join("")
+          : '<p>No matches. Try another word, or <a href="/contact"><u>contact the clinic</u></a>.</p>';
+      }
+      $("#letters").innerHTML = [..."ABCDEFGHIJKLMNOPQRSTUVWXYZ", "#"]
+        .map((c) => `<button aria-label="${c === "#" ? "Show all" : c}">${c}</button>`)
+        .join("");
+      $("#letters").onclick = (e) => {
+        const b = e.target.closest("button");
+        if (!b) return;
+        document.querySelectorAll("#letters button").forEach((x) => x.classList.toggle("on", x === b));
+        const c = b.textContent;
+        render(items.slice(0, CONDITIONS.length).filter(([n]) => c === "#" || n.startsWith(c)));
+      };
+      function search(value) {
+        const v = value.trim().toLowerCase();
+        render(v ? items.filter(([n]) => n.toLowerCase().includes(v)) : []);
+        if (!v) $("#results").innerHTML = "";
+      }
+      $("#q").oninput = (e) => search(e.target.value);
+      document.querySelectorAll("[data-search]").forEach(
+        (f) =>
+          (f.onsubmit = (e) => {
+            e.preventDefault();
+            $("#q").value = f.querySelector("input").value;
+            search($("#q").value);
+            $("#finder").scrollIntoView();
+          }),
+      );
+      $("#find").onclick = () => {
+        $("#finder").scrollIntoView();
+        $("#q").focus({ preventScroll: true });
+      };
+      $("#finder").style.scrollMarginTop = "110px";
+
+      // Modal, link preview, video
+      function modal(title, text) {
+        $("#mt").textContent = title;
+        $("#mp").textContent = text;
+        $("#modal").showModal();
+      }
+      document
+        .querySelectorAll("[data-portal]")
+        .forEach(
+          (b) =>
+            (b.onclick = () =>
+              modal(
+                "Patient Portal",
+                "The portal is not available yet. Please contact the clinic for your records or results.",
+              )),
+        );
+      document.addEventListener("click", (e) => {
+        if (!e.target.closest("header")) show(-1);
+        const a = e.target.closest('a[href^="/"]');
+        if (a && DEMO) {
+          e.preventDefault();
+          show(-1);
+          drawer(false);
+          modal(a.textContent.replace("›", "").trim(), "This link goes to " + a.getAttribute("href"));
+        }
+      });
+      $("#pause").onclick = () => {
+        const v = $("#video"),
+          play = v.paused;
+        play ? v.play().catch(() => {}) : v.pause();
+        $("#pause").textContent = play ? "❚❚" : "▶";
+        $("#pause").setAttribute("aria-label", play ? "Pause video" : "Play video");
+      };
+    </script>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

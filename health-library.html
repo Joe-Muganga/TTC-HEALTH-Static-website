@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Health Library | TTC Health</title>
+<style>
+:root{--blue:#0057b8;--navy:#032d61;--ink:#111a2b;--line:#dbe3ee;--pale:#e3f0ff}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:16px/1.6 "Segoe UI",system-ui,sans-serif;color:var(--ink);background:#fff}
+h1,h2,h3{font-family:Georgia,serif;line-height:1.2}
+a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+button,input{font:inherit;cursor:pointer}input{cursor:text}
+:focus-visible{outline:3px solid #f5a300;outline-offset:2px}
+[hidden]{display:none!important}
+.wrap{max-width:1100px;margin:auto;padding:0 20px}
+header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:18px;min-height:76px}
+.logo{font:700 22px Georgia,serif;color:var(--navy);margin-right:auto}
+nav{display:none;gap:4px}
+nav button{background:none;border:0;border-bottom:3px solid transparent;padding:8px}
+nav button[aria-expanded=true]{color:var(--blue);border-color:var(--blue)}
+.cta{background:var(--blue);color:#fff;padding:10px 20px;border-radius:30px;display:inline-block;border:0}
+.bar>.cta{display:none}
+.burger{background:none;border:1px solid var(--line);border-radius:6px;padding:6px 12px}
+.mega{position:absolute;left:0;right:0;background:#fff;box-shadow:0 20px 30px #0002;padding:36px 0;visibility:hidden;opacity:0;transition:.2s}
+.mega.open{visibility:visible;opacity:1}
+.mega .wrap{display:grid;grid-template-columns:1fr 1fr 1.2fr;gap:30px}
+.mega a{display:block;padding:10px 0;color:var(--ink);font-size:17px}
+.promo{min-height:200px;border-radius:14px;display:flex;align-items:flex-end;padding:20px;background:linear-gradient(#0000,#000c),url(/assets/images/nav-promo.webp) center/cover,var(--navy)}
+.mega .promo{color:#fff;font:20px Georgia,serif}
+#shade,#drawer{position:fixed;top:0;bottom:0}
+#shade{left:0;right:0;background:#0007;z-index:30}
+#drawer{right:0;width:min(340px,88vw);background:#fff;z-index:31;overflow:auto;padding:20px;transform:translateX(105%);transition:transform .3s;visibility:hidden}
+#drawer.open{transform:none;visibility:visible}
+#drawer summary{padding:14px 0;border-bottom:1px solid var(--line);font-weight:600}
+#drawer details a{display:block;padding:9px 12px}
+.tabs{display:flex;gap:6px;overflow-x:auto;border-bottom:1px solid var(--line);padding-top:8px;padding-bottom:8px}
+.tabs a{white-space:nowrap;padding:8px 16px;border-radius:30px}
+.tabs a.on{background:var(--navy);color:#fff}
+.hero{background:linear-gradient(110deg,#0057b8 45%,#021064);color:#fff;padding:30px 0 50px}
+.hero a{color:#fff}
+.cols{display:grid;gap:36px}
+h1{font-size:40px;margin:28px 0 10px}
+.search{width:100%;padding:12px 22px;border-radius:30px;border:1px solid var(--line);margin-top:6px}
+.az{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.az button{width:42px;height:42px;border-radius:50%;border:0;background:#ffffff24;color:inherit;font-weight:700}
+.az button.on{background:#fff;color:var(--navy)}
+.az button:disabled{opacity:.35;cursor:default}
+.light .az button{background:var(--pale);color:var(--navy)}
+.light .az button.on{background:var(--navy);color:#fff}
+main section{padding-top:30px;padding-bottom:40px}
+.results h2{margin:18px 0 6px;font-size:28px}
+.item{display:block;background:none;border:0;border-bottom:1px solid var(--line);width:100%;text-align:left;color:var(--blue);padding:11px 0}
+.two,.cards{display:grid;gap:0 30px}
+.cards{gap:20px;margin:30px 0}
+.card{box-shadow:0 4px 24px #0b2a5c1c;border-radius:8px;padding:26px}
+.card h3{margin-bottom:8px}.card a{display:inline-block;margin-top:16px}
+.wide{grid-column:1/-1}
+.pic{background:linear-gradient(90deg,#fff 45%,#fff0),url(/assets/images/symptom-checker.webp) right/cover #e9eef5;min-height:220px}
+.banner{min-height:340px;color:#fff;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;background:linear-gradient(90deg,#000d,#0001),url(/assets/images/ttc-clinician.webp) center/cover,#243a5e}
+.banner p{max-width:300px}.banner a{color:#fff}
+.img{width:100%;height:240px;object-fit:cover;border-radius:12px;background:#dce6f2;display:block}
+.links a{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line)}
+.links a:after{content:"›"}
+.stage{display:grid;gap:20px;margin:12px 0 28px}
+aside{border-top:1px solid var(--line);padding-top:20px}aside a{display:block;margin-top:14px}
+.give{background:#0d0d33;color:#fff;padding:40px 0}
+footer{background:var(--navy);color:#fff;padding:40px 0 20px}
+footer a{color:#fff;display:block;padding:5px 0}
+dialog{margin:auto;width:min(520px,92vw);max-height:85vh;border:0;border-radius:12px;padding:28px}
+dialog::backdrop{background:#000a}dialog h3{margin-top:14px}
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:8px;z-index:40}
+@media(min-width:760px){.cols{grid-template-columns:1fr 1fr}.two,.cards{grid-template-columns:1fr 1fr}.stage{grid-template-columns:1fr 1fr}.side{grid-template-columns:3fr 1fr}.foot{grid-template-columns:repeat(4,1fr)}}
+@media(min-width:1100px){nav{display:flex}.bar>.cta{display:block}.burger{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap bar">
+  <a class="logo" href="/">TTC Health</a>
+  <nav id="nav"></nav>
+  <a class="cta" href="/appointments/book">Book appointment</a>
+  <button class="burger" id="burger">Menu</button>
+ </div>
+ <div class="mega" id="mega"><div class="wrap" id="megaBody"></div></div>
+</header>
+<div id="shade" hidden></div>
+<div id="drawer"><button class="burger" id="close" style="display:block;margin-left:auto">Close</button><div id="drawerBody"></div></div>
+
+<div class="wrap tabs" id="tabs"></div>
+
+<main>
+ <div id="finder">
+  <div class="hero"><div class="wrap">
+   <a href="/">Home</a> › <span id="crumb"></span>
+   <div class="cols">
+    <div><h1 id="title"></h1><p id="sub"></p><p style="margin-top:30px"><label for="q" id="qLabel"></label></p><input class="search" id="q" type="search" placeholder="Search"></div>
+    <div><h2 style="margin-top:28px">Find by first letter</h2><div class="az" id="az"></div></div>
+   </div>
+  </div></div>
+  <section class="wrap">
+   <div class="results two" id="results" aria-live="polite"></div>
+   <div id="common"><h2 style="margin-top:30px">Common medicines, herbs &amp; vitamins</h2><div class="two" id="commonList"></div></div>
+   <div class="cards">
+    <div class="card pic wide"><h3>Symptom Checker</h3><p>See what may be behind your<br>symptoms and when to get care.</p><a href="#symptoms">Check symptoms ›</a></div>
+    <div class="card"><h3>Laboratory services</h3><p>Tests done at The Total Care Clinic.</p><a href="/services/laboratory">View laboratory ›</a></div>
+    <div class="card"><h3>Community health campaigns</h3><p>Medical camps, screenings and outreach.</p><a href="/giving/campaigns">See campaigns ›</a></div>
+    <div class="card banner wide"><h3>The right answers, the first time</h3><p>Our team listens, examines and tests before treating, one patient at a time.</p><a href="/about/clinic">Learn about our clinic ›</a></div>
+   </div>
+  </section>
+ </div>
+
+ <section class="wrap cols side" id="symptomsView">
+  <div>
+   <h1>Symptoms</h1>
+   <div class="cards">
+    <div class="card"><h3>Symptom Checker</h3><p>Pick a symptom below to learn more.</p><a href="/health-library/symptoms">Open the guide ›</a></div>
+    <div class="card"><h3>Emergency care</h3><p>Chest pain, trouble breathing, heavy bleeding, fits or fainting need care now.</p><a href="/services/emergency">Emergency ward ›</a></div>
+   </div>
+   <p>Jump to a letter</p><div class="light"><div class="az" id="symAz"></div></div>
+   <div id="symList"></div>
+  </div>
+  <aside><h2>TTC Health Tips</h2><a href="/education/articles">Articles and daily health tips</a><a href="/education/videos">Short health videos</a><a href="/appointments/prep-guides">Preparing for tests and scans</a></aside>
+ </section>
+
+ <section class="wrap cols side" id="lifestyleView">
+  <div>
+   <h1>Healthy Lifestyle</h1><p>Information and tools for every stage of life.</p>
+   <h2 style="margin:20px 0 12px">Healthy lifestyle topics</h2>
+   <img class="img" style="height:320px" src="/assets/images/healthy-lifestyle-hero.webp" alt="People exercising outdoors">
+   <div class="two links" id="topics"></div>
+   <h2 style="margin:30px 0 8px">Life stages</h2>
+   <div id="stages"></div>
+  </div>
+  <aside><h2>From TTC Health</h2><div class="promo" style="margin-top:14px"></div><a href="/education/articles">Read health articles</a><a href="/education/videos">Watch short videos</a><a href="/appointments/book">Book a consultation</a></aside>
+ </section>
+</main>
+
+<div class="give"><div class="wrap cols"><div><h2>Partner with us for community health</h2><p>We work with organisations, corporates and donors on NGO health campaigns.</p></div><div><a class="cta" href="/giving/partner">Give or partner with TTC</a></div></div></div>
+<footer><div class="wrap"><div class="two foot" id="foot"></div><p style="margin-top:24px">© 2026 TTC Health, Namugongo, Uganda. <a href="/legal/privacy">Patient Privacy &amp; Terms</a></p><p>Health information here is general and does not replace advice from a clinician.</p></div></footer>
+
+<dialog id="modal"><h2 id="mTitle"></h2><p id="mText"></p><h3>When to see a clinician</h3><p id="mWhen"></p><p style="margin-top:20px"><a class="cta" href="/appointments/book">Book Consultation</a> <button class="burger" onclick="modal.close()">Close</button></p></dialog>
+<div id="toast" role="status" hidden></div>
+
+<script>
+const $=id=>document.getElementById(id);
+const L=s=>s.split(';').map(x=>x.split('|'));
+const links=a=>a.map(([t,u])=>`<a href="${u}">${t}</a>`).join('');
+const VIEWS={conditions:'Diseases & Conditions',tests:'Tests & Procedures',drugs:'Drugs & Supplements',symptoms:'Symptoms',lifestyle:'Healthy Lifestyle'};
+const MENU={
+ 'Patient Care':L('Reception & Billing|/services/reception-billing;Consultation|/services/consultation;Pharmacy|/services/pharmacy;Laboratory|/services/laboratory;Ultrasound & Imaging|/services/ultrasound-imaging;Injection Room|/services/injection-room;General Ward|/services/ward;Emergency Ward|/services/emergency'),
+ 'Health Library':Object.entries(VIEWS).map(([k,v])=>[v,'#'+k]),
+ 'TTC Entities':L('Total Care Clinic|/about/clinic;School of Health Business|/about/school-of-health;Health Business Developers|/about/business-developers;Digi-Health|/about/digi-health;Manager.TTC|/about/digi-health/manager-ttc'),
+ 'Affiliate & Invest':L('Affiliate With TTC Health|/partnerships/affiliate;Invest in Healthcare|/partnerships/invest'),
+ 'Giving & Outreach':L('Give / Partner With Us|/giving/partner;Community Health Campaigns|/giving/campaigns;Giving FAQ|/giving/faq;Contact Us to Give|/giving/contact')
+};
+// name | summary | when to seek care
+const DATA={
+ conditions:L("Anaemia|Too few healthy red blood cells, causing tiredness.|Fainting, breathlessness or very pale skin.;Asthma|Narrowed airways causing wheeze and cough.|Struggling to breathe or speak: go now.;Diabetes|Blood sugar stays too high.|Great thirst, frequent urination or confusion.;Hypertension|High blood pressure, often without symptoms.|Severe headache, chest pain or vision change.;Malaria|A parasite infection spread by mosquitoes.|Any fever; urgently for fits or confusion.;Pneumonia|Infection of the lungs.|Fast or difficult breathing.;Typhoid fever|Bacterial infection from unsafe food or water.|Fever lasting more than a few days.;Urinary tract infection|Infection of the bladder or kidneys.|Fever, back pain or pregnancy."),
+ tests:L("Blood glucose test|Measures sugar in the blood.|Thirst, weight loss or diabetes follow-up.;Blood pressure check|Measures pressure in your arteries.|At routine visits.;Full blood count|Counts red cells, white cells and platelets.|Tiredness, fever or bleeding.;Malaria test|A blood test for malaria parasites.|Any fever.;Pregnancy test|Detects pregnancy hormone in urine or blood.|A missed period.;Ultrasound scan|Sound-wave pictures of organs or a pregnancy.|When your clinician advises it.;Urinalysis|Checks urine for infection, sugar or protein.|Painful urination or antenatal visits."),
+ drugs:L("Amoxicillin|An antibiotic; needs a prescription.|Rash, swelling or breathing trouble after a dose.;Folic acid|A B vitamin used before and during pregnancy.|Ask before starting.;Ibuprofen|Relieves pain and inflammation; not suitable for everyone.|Ask first if pregnant or you have ulcers or kidney disease.;Iron|A supplement for low iron.|Ask before use; keep away from children.;Metformin|A prescription medicine for diabetes.|Vomiting, severe weakness or fast breathing.;Moringa|A herb used as a food supplement.|Ask first if pregnant or on other medicines.;Paracetamol|Relieves pain and fever. Follow the label.|Urgently if too much is taken.;Zinc|A mineral often given with ORS for child diarrhoea.|If the child is very weak or cannot drink."),
+ symptoms:L("Abdominal pain|Pain between chest and pelvis.|Severe, sudden or with pregnancy.;Back pain|Often from muscle strain.|With fever, weakness or loss of bladder control.;Chest pain|Can have serious causes.|Go to emergency care now.;Cough|Clears the airways.|Over two weeks, blood, or hard breathing.;Diarrhoea|Loose, frequent stool.|Blood or signs of dehydration.;Dizziness|Feeling faint or spinning.|With fainting, weakness or chest pain.;Fever|Raised body temperature.|Get tested; urgently for babies or fits.;Headache|Pain in the head.|Sudden and severe, or with stiff neck.;Nausea and vomiting|Feeling or being sick.|Cannot keep fluids down.;Rash|A change in the skin.|With fever or facial swelling.;Sore throat|Pain on swallowing.|Trouble breathing or swallowing.")
+};
+const META={conditions:'Easy-to-understand answers about diseases and conditions',tests:'Laboratory, ultrasound and diagnostic procedures at TTC',drugs:'Plain information on medicines, herbs and vitamins'};
+let view='conditions',letter='';
+const ABC=[...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'];
+const row=(k,i)=>`<button class="item" data-k="${k}" data-i="${i}">${DATA[k][i][0]}</button>`;
+function azBar(el,k){el.innerHTML=ABC.map(c=>`<button data-l="${c}" class="${c===letter?'on':''}" aria-pressed="${c===letter}" ${DATA[k].some(d=>d[0][0]===c)?'':'disabled'}>${c}</button>`).join('')}
+function groups(k,q){
+ const hit=DATA[k].map((d,i)=>[d,i]).filter(([d])=>(!letter||d[0][0]===letter)&&d[0].toLowerCase().includes(q));
+ return ABC.map(c=>{const g=hit.filter(([d])=>d[0][0]===c);return g.length?`<div id="${k}-${c}"><h2>${c}</h2>${g.map(([,i])=>row(k,i)).join('')}</div>`:''}).join('');
+}
+function results(){$('results').innerHTML=groups(view,$('q').value.trim().toLowerCase())||'<p>No matches. Try another word or letter.</p>';azBar($('az'),view)}
+function show(){
+ const h=location.hash.slice(1),path=location.pathname;
+ view=VIEWS[h]?h:path.endsWith('/symptoms')?'symptoms':'conditions';letter='';
+ const finder=view in META;
+ $('finder').hidden=!finder;$('symptomsView').hidden=view!=='symptoms';$('lifestyleView').hidden=view!=='lifestyle';
+ $('tabs').innerHTML=Object.entries(VIEWS).map(([k,v])=>`<a href="#${k}" class="${k===view?'on':''}">${v}</a>`).join('');
+ if(finder){$('title').textContent=$('crumb').textContent=VIEWS[view];$('sub').textContent=META[view];$('qLabel').textContent='Search '+VIEWS[view].toLowerCase();$('q').value='';$('common').hidden=view!=='drugs';results()}
+ document.title=VIEWS[view]+' | TTC Health';closeAll();scrollTo(0,0);
+}
+$('commonList').innerHTML=DATA.drugs.map((d,i)=>row('drugs',i)).join('');
+$('symList').innerHTML=groups('symptoms','');azBar($('symAz'),'symptoms');
+$('topics').innerHTML=['Consumer health','Sexual health','Fitness','Stress management','Nutrition and healthy eating','Weight management'].map(t=>`<a href="/education/articles">${t}</a>`).join('');
+$('stages').innerHTML=L('Pregnancy|pregnancy|Getting pregnant,Pregnancy week by week,Labour and postpartum care;Children|children|Infant and toddler health,Child health,Teen health;Adult|adult|Adult health,Women’s health,Men’s health,Healthy ageing').map(([t,img,l])=>`<h3>${t}</h3><div class="stage"><img class="img" src="/assets/images/life-${img}.webp" alt="${t} health"><div class="links">${l.split(',').map(x=>`<a href="/education/articles">${x}</a>`).join('')}</div></div>`).join('');
+$('nav').innerHTML=Object.keys(MENU).map(k=>`<button data-m="${k}" aria-expanded="false">${k} ▾</button>`).join('');
+$('drawerBody').innerHTML=Object.entries(MENU).map(([k,v])=>`<details><summary>${k}</summary>${links(v)}</details>`).join('')+'<p style="margin-top:20px"><a class="cta" href="/appointments/book">Book appointment</a></p>';
+$('foot').innerHTML=Object.entries(MENU).slice(0,4).map(([k,v])=>`<div><h3>${k}</h3>${links(k==='Affiliate & Invest'?v.concat(MENU['Giving & Outreach']):v)}</div>`).join('');
+function closeMega(){$('mega').classList.remove('open');document.querySelectorAll('[data-m]').forEach(b=>b.setAttribute('aria-expanded','false'))}
+function drawer(o){$('drawer').classList.toggle('open',o);$('shade').hidden=!o;document.body.style.overflow=o?'hidden':''}
+function closeAll(){closeMega();drawer(false)}
+$('burger').onclick=()=>drawer(true);$('close').onclick=$('shade').onclick=()=>drawer(false);
+$('q').oninput=()=>{letter='';results()};
+// Add each page here as you build it
+const BUILT={'/':'index.html','/appointments/book':'appointments-book.html','/health-library':'#conditions','/health-library/symptoms':'#symptoms'};
+let timer;
+document.addEventListener('click',e=>{
+ const m=e.target.closest('[data-m]'),l=e.target.closest('[data-l]'),it=e.target.closest('[data-k]'),a=e.target.closest('a');
+ if(m){const open=m.getAttribute('aria-expanded')!=='true';closeMega();if(open){const v=MENU[m.dataset.m],n=Math.ceil(v.length/2);$('megaBody').innerHTML=`<div>${links(v.slice(0,n))}</div><div>${links(v.slice(n))}</div><a class="promo" href="${v[0][1]}">${m.dataset.m} ›</a>`;$('mega').classList.add('open');m.setAttribute('aria-expanded','true')}return}
+ if(!e.target.closest('#mega'))closeMega();
+ if(l){const c=l.dataset.l;if(l.closest('#symAz')){$('symptoms-'+c).scrollIntoView({behavior:'smooth',block:'center'})}else{letter=letter===c?'':c;$('q').value='';results()}}
+ if(it){const d=DATA[it.dataset.k][it.dataset.i];$('mTitle').textContent=d[0];$('mText').textContent=d[1];$('mWhen').textContent=d[2];$('modal').showModal()}
+ if(a){const u=a.getAttribute('href');
+  if(u.startsWith('#')){closeAll();return}
+  e.preventDefault();
+  if(BUILT[u]){location.href=BUILT[u];return}
+  $('toast').textContent='Page not built yet: '+u;$('toast').hidden=false;clearTimeout(timer);timer=setTimeout(()=>$('toast').hidden=true,2500);$('modal').close()}
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeAll()});
+addEventListener('hashchange',show);show();
+</script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
